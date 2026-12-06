@@ -1,79 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-root="../">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Multimodal AI Healthcare | Bhagyashree Wagh</title>
+  <meta name="description" content="Multimodal AI Healthcare: Six specialist agents read the same medical report in parallel. A deep dive by Bhagyashree Wagh." />
+  <meta name="theme-color" content="#0e0a13" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');d.classList.add('js');})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark')})();</script>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{
-      --font:'Albert Sans',sans-serif;
-      --cream:#F6F6F6;--white:rgb(255,255,255);--coral:rgb(254,122,120);
-      --sage:rgb(179,222,193);--lavender:rgb(202,187,233);
-      --text:rgb(48,46,44);--text-mid:rgb(80,78,76);--text-light:rgb(140,138,136);
-      --border:rgba(0,0,0,.12);--transition:all .2s ease;
-    }
-    [data-theme="dark"]{--white:#141414;--cream:#1c1c1c;--cream-dark:#252525;--text:rgb(230,228,226);--text-mid:rgba(230,228,226,.75);--text-light:rgb(160,158,156);--border:rgba(255,255,255,.14)}
-    [data-theme="dark"] nav{background:#141414}
-    .theme-toggle{background:none;border:1.5px solid var(--border);border-radius:50%;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:var(--transition);flex-shrink:0}
-    .theme-toggle:hover{border-color:var(--coral)}
-    body{font-family:var(--font);background:var(--white);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
-    a{color:var(--text);text-decoration:none;transition:var(--transition)}
-    .wrap{max-width:860px;margin:0 auto;padding:0 2.5rem}
-    nav{padding:1.25rem 0;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--white);z-index:100}
-    .nav-inner{max-width:1200px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between}
-    .nav-name{font-weight:800;font-size:1rem}
-    .back-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.95rem;color:var(--text-mid);font-weight:500}
-    .back-link:hover{color:var(--text)}
-    .proj-page{padding:4rem 0 6rem}
-    .proj-heading{font-size:3rem;font-weight:800;line-height:1.15;margin-bottom:.75rem}
-    @media(min-width:768px){.proj-heading{font-size:3.75rem}}
-    .proj-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
-    .ptag{display:inline-block;padding:.3rem .85rem;border-radius:50px;font-size:.82rem;font-weight:600;background:var(--cream);color:var(--text);border:1px solid var(--border)}
-    .proj-links{display:flex;gap:.75rem;margin-bottom:3rem}
-    .proj-link-gh{font-size:.88rem;font-weight:600;color:var(--text-light);border:1.5px solid var(--border);padding:.35rem 1rem;border-radius:50px;text-decoration:none;transition:var(--transition)}
-    .proj-link-gh:hover{border-color:var(--text);color:var(--text)}
-    .proj-body p{font-size:1.15rem;line-height:1.9;color:var(--text-mid);margin-bottom:1.75rem}
-    .proj-body p strong{color:var(--text);font-weight:700}
-    .section-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-light);margin:3rem 0 1.25rem;display:block}
-    .callout{background:var(--cream);border-left:3px solid var(--coral);border-radius:0 12px 12px 0;padding:1.25rem 1.5rem;margin-bottom:1.75rem}
-    .callout p{font-size:1.05rem;margin-bottom:0}
-    .agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.75rem}
-    @media(max-width:600px){.agent-grid{grid-template-columns:1fr}}
-    .agent-card{background:var(--cream);border-radius:12px;padding:1rem 1.25rem;border:1px solid var(--border)}
-    .agent-card strong{display:block;font-size:.9rem;font-weight:700;margin-bottom:.25rem}
-    .agent-card span{font-size:.85rem;color:var(--text-mid)}
-    footer{padding:2.5rem 0;border-top:1px solid var(--border);text-align:center;font-size:.85rem;color:var(--text-light)}
-  </style>
-  <link rel="stylesheet" href="../dark-mode.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/core.css" />
+  <link rel="stylesheet" href="../css/page.css" />
 </head>
-<body>
-<nav>
-  <div class="nav-inner">
-    <a href="../index.html" class="nav-name">Bhagyashree Wagh</a>
-    <div style="display:flex;align-items:center;gap:.75rem">
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
-      <a href="../index.html#projects" class="back-link">← Back to projects</a>
-    </div>
+<body class="page" id="top" style="--accent:var(--coral)">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a href="../index.html" class="nav-logo" aria-label="Shree, home">shree<span class="dot"></span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <span class="nav-pill" aria-hidden="true"></span>
+    <a href="../index.html#about" data-nav>About</a>
+    <a href="../index.html#pipeline" data-nav>Experience</a>
+    <a href="../index.html#work" data-nav class="is-active" aria-current="page">Work</a>
+    <a href="../index.html#research" data-nav>Research</a>
+    <a href="../index.html#contact" data-nav>Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="kbd-btn" data-palette-open aria-label="Open command menu"><span class="kbd-mod">⌘</span>K</button>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle light and dark mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <defs><mask id="tmask"><rect x="-12" y="-12" width="48" height="48" fill="#fff"/><circle class="t-cut" cx="17" cy="7" r="7" fill="#000"/></mask></defs>
+        <circle class="t-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#tmask)"/>
+        <g class="t-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="0.5" x2="12" y2="2.5"/><line x1="12" y1="21.5" x2="12" y2="23.5"/><line x1="0.5" y1="12" x2="2.5" y2="12"/><line x1="21.5" y1="12" x2="23.5" y2="12"/>
+          <line x1="3.9" y1="3.9" x2="5.3" y2="5.3"/><line x1="18.7" y1="18.7" x2="20.1" y2="20.1"/><line x1="3.9" y1="20.1" x2="5.3" y2="18.7"/><line x1="18.7" y1="5.3" x2="20.1" y2="3.9"/>
+        </g>
+      </svg>
+    </button>
+    <button class="burger" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
-</nav>
+</header>
 
-<div class="proj-page">
-  <div class="wrap">
-    <h1 class="proj-heading">Multimodal AI Healthcare</h1>
-    <div class="proj-meta">
-      <span class="ptag">LangChain</span><span class="ptag">OpenAI</span><span class="ptag">Streamlit</span><span class="ptag">PyMuPDF</span><span class="ptag">Python</span>
-    </div>
-    <div class="proj-links">
-      <a href="https://multimodal-ai-healthcare.onrender.com/" target="_blank" class="proj-link-live">↗ Live</a>
-      <a href="https://github.com/bhagyashreewagh/Multimodal-AI-Healthcare" target="_blank" class="proj-link-gh">GitHub</a>
-    </div>
+<div class="menu" id="menu">
+  <a class="menu-link" href="../index.html" style="--i:0"><span>00</span>Home</a>
+  <a class="menu-link" href="../index.html#pipeline" style="--i:1"><span>02</span>Experience</a>
+  <a class="menu-link" href="../index.html#work" style="--i:2"><span>03</span>Work</a>
+  <a class="menu-link" href="../index.html#research" style="--i:3"><span>04</span>Research</a>
+  <a class="menu-link" href="../about.html" style="--i:4"><span>¶</span>Long story</a>
+  <div class="menu-foot">
+    <a href="mailto:bwagh3@gmail.com">bwagh3@gmail.com</a>
+    <a href="https://www.linkedin.com/in/bwaghuw" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/bhagyashreewagh" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
 
-    <div class="proj-body">
+<main class="article" id="main">
+  <header class="article-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#work"><span>←</span> all projects</a>
+      <p class="eyebrow"><span class="idx">04 / 05</span><span class="bar"></span>deep dive</p>
+      <h1 class="article-title" data-split>Multimodal AI Healthcare</h1>
+      <p class="article-hook" data-reveal>Six specialist agents read the same medical report in parallel.</p>
+      <div class="article-meta" data-reveal style="--d:120ms">
+        <ul class="tags"><li>LangChain</li><li>OpenAI</li><li>Streamlit</li><li>PyMuPDF</li><li>Python</li></ul>
+        <div class="article-links"><a class="link-pill solid" href="https://multimodal-ai-healthcare.onrender.com/" target="_blank" rel="noopener">Live ↗</a><a class="link-pill" href="https://github.com/bhagyashreewagh/Multimodal-AI-Healthcare" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </header>
+
+  <figure class="wrap article-shot" data-reveal="scale">
+    <a class="browser" href="https://multimodal-ai-healthcare.onrender.com/" target="_blank" rel="noopener" data-cursor="Visit ↗" aria-label="Open Multimodal AI Healthcare live">
+      <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">multimodal-ai-healthcare.onrender.com</span></div>
+      <div class="browser-view"><img src="../assets/shots/multimodal.jpg" alt="Screenshot of Multimodal AI Healthcare" width="1600" height="851" fetchpriority="high" /></div>
+    </a>
+  </figure>
+
+  <div class="wrap article-body">
+    <aside class="toc-wrap" aria-label="On this page"><p class="toc-label">on this page</p><ol class="toc"></ol></aside>
+    <div class="prose">
+
 
       <span class="section-label">The problem</span>
 
@@ -103,15 +110,27 @@
       <span class="section-label">Why parallel agents</span>
 
       <p>A single generalist model reading the same report tends to prioritize certain findings over others depending on how the report is written. Running six focused agents in parallel forces the system to surface findings that might otherwise be overshadowed. The synthesis step then looks for cross-domain patterns, for example, where a metabolic finding from endocrinology reinforces a cardiovascular risk flag from cardiology, that only become visible when all perspectives are on the table at once.</p>
-
     </div>
   </div>
-</div>
 
-<footer>© 2026 Bhagyashree Wagh</footer>
-<script>
-function toggleTheme(){const dark=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',dark?'light':'dark');localStorage.setItem('theme',dark?'light':'dark');document.querySelectorAll('.theme-toggle').forEach(b=>b.textContent=dark?'🌙':'☀️');}
-(function(){const dark=document.documentElement.getAttribute('data-theme')==='dark';document.querySelectorAll('.theme-toggle').forEach(b=>b.textContent=dark?'☀️':'🌙');})();
-</script>
+  <a class="next" href="news-agent.html">
+    <div class="wrap">
+      <p class="next-label">next project · 05 / 05</p>
+      <p class="next-title">AI News Agent <span aria-hidden="true">→</span></p>
+    </div>
+  </a>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Bhagyashree Wagh</span>
+    <span class="live"><span class="live-dot"></span>Redwood City · <span data-clock>--:--</span></span>
+    <button data-palette-open>press <kbd class="kbd-mod">⌘</kbd> <kbd>K</kbd> to jump anywhere</button>
+    <a href="#top">back to top ↑</a>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="../js/core.js" defer></script>
 </body>
 </html>

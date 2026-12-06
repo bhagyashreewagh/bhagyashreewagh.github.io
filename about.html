@@ -1,134 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-root="">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Bhagyashree Wagh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About: Bhagyashree Wagh</title>
+  <meta name="description" content="Bhagyashree Wagh's background: electronics engineering in Mumbai, data engineering at ZS, grad school and research at UW, and her role at C3 AI." />
+  <meta name="theme-color" content="#0e0a13" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');d.classList.add('js');})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Playwrite+US+Modern:wght@100..400&display=swap" rel="stylesheet" />
-  <script>(function(){var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark')})();</script>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{
-      --font:'Albert Sans',sans-serif;
-      --cream:#F6F6F6;
-      --white:rgb(255,255,255);
-      --coral:rgb(254,122,120);
-      --peach:rgb(255,173,173);
-      --sage:rgb(179,222,193);
-      --lavender:rgb(202,187,233);
-      --text:rgb(48,46,44);
-      --text-mid:rgb(80,78,76);
-      --text-light:rgb(140,138,136);
-      --border:rgba(0,0,0,.12);
-      --transition:all .2s ease;
-    }
-    [data-theme="dark"]{
-      --white:#141414;--cream:#1c1c1c;--cream-dark:#252525;
-      --text:rgb(230,228,226);--text-mid:rgba(230,228,226,.75);--text-light:rgb(160,158,156);
-      --border:rgba(255,255,255,.14)
-    }
-    [data-theme="dark"] .tag{color:rgb(30,28,26)!important;border-color:rgba(0,0,0,.3)!important}
-    .theme-toggle{background:none;border:1.5px solid var(--border);border-radius:50%;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:var(--transition);flex-shrink:0}
-    .theme-toggle:hover{border-color:var(--coral)}
-    body{font-family:var(--font);background:var(--white);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
-    a{color:var(--text);text-decoration:none;transition:var(--transition)}
-    .wrap{max-width:860px;margin:0 auto;padding:0 2.5rem}
-
-    nav{padding:1.25rem 0;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--white);z-index:100}
-    .nav-inner{max-width:1200px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between}
-    .nav-name{font-weight:800;font-size:1rem;color:var(--text)}
-    .back-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.95rem;color:var(--text-mid);font-weight:500;transition:var(--transition)}
-    .back-link:hover{color:var(--text)}
-
-    .about-page{padding:4rem 0 6rem}
-    .about-heading{font-size:3rem;font-weight:800;line-height:1.15;margin-bottom:1.5rem}
-    @media(min-width:768px){.about-heading{font-size:3.75rem}}
-    .about-hero{display:flex;gap:3rem;align-items:center;margin-bottom:2.5rem}
-    .about-hero-text{flex:1}
-    .about-photo{width:360px;flex-shrink:0;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);border:28px solid #d4d4d4}
-    .about-photo img{width:100%;height:100%;object-fit:cover;display:block}
-    @media(max-width:640px){.about-hero{flex-direction:column-reverse}.about-photo{width:100%;max-width:320px;margin:0 auto}}
-
-    .tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.75rem}
-    .tag{display:inline-block;padding:.4rem 1rem;border-radius:50px;font-size:.85rem;font-weight:600;border:1.5px solid var(--border);color:var(--text);background:var(--white)}
-    .tag.coral{background:var(--peach);border-color:rgba(254,122,120,.4)}
-    .tag.sage{background:var(--sage);border-color:rgba(0,0,0,.1)}
-    .tag.lavender{background:var(--lavender);border-color:rgba(0,0,0,.1)}
-
-    .about-body p{font-size:1.15rem;line-height:1.9;color:var(--text-mid);margin-bottom:1.75rem}
-    .about-body p strong{color:var(--text);font-weight:700}
-    .about-body p em{font-style:italic;color:var(--text-mid)}
-    .about-body a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.3)}
-    .about-body a:hover{text-decoration-color:var(--text)}
-
-    .section-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-light);margin:3rem 0 1.25rem;display:block}
-
-    .pill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
-    .pill{padding:.3rem .85rem;border-radius:50px;font-size:.82rem;font-weight:500;background:var(--cream);color:var(--text);border:1px solid var(--border)}
-
-    footer{padding:2.5rem 0;border-top:1px solid var(--border);text-align:center;font-size:.85rem;color:var(--text-light)}
-
-    .pub-card{border:1.5px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.75rem;background:var(--cream)}
-    .pub-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
-    .pub-venue{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-light)}
-    .pub-link{font-size:.82rem;font-weight:700;color:var(--coral);text-decoration:none;border:1.5px solid var(--coral);padding:.2rem .75rem;border-radius:50px;transition:var(--transition)}
-    .pub-link:hover{background:var(--coral);color:#fff}
-    .pub-title{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.35rem;line-height:1.4}
-    .pub-authors{font-size:.88rem;color:var(--text-light)}
-  </style>
-  <link rel="stylesheet" href="dark-mode.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/page.css" />
 </head>
-<body>
+<body class="page" id="top" style="--accent:var(--amber)">
 
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="nav-name">Bhagyashree Wagh</a>
-    <div style="display:flex;align-items:center;gap:.75rem">
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
-      <a href="index.html" class="back-link">← Back home</a>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a href="index.html" class="nav-logo" aria-label="Shree, home">shree<span class="dot"></span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <span class="nav-pill" aria-hidden="true"></span>
+    <a href="index.html#about" data-nav class="is-active" aria-current="page">About</a>
+    <a href="index.html#pipeline" data-nav>Experience</a>
+    <a href="index.html#work" data-nav>Work</a>
+    <a href="index.html#research" data-nav>Research</a>
+    <a href="index.html#contact" data-nav>Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="kbd-btn" data-palette-open aria-label="Open command menu"><span class="kbd-mod">⌘</span>K</button>
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle light and dark mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <defs><mask id="tmask"><rect x="-12" y="-12" width="48" height="48" fill="#fff"/><circle class="t-cut" cx="17" cy="7" r="7" fill="#000"/></mask></defs>
+        <circle class="t-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#tmask)"/>
+        <g class="t-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="0.5" x2="12" y2="2.5"/><line x1="12" y1="21.5" x2="12" y2="23.5"/><line x1="0.5" y1="12" x2="2.5" y2="12"/><line x1="21.5" y1="12" x2="23.5" y2="12"/>
+          <line x1="3.9" y1="3.9" x2="5.3" y2="5.3"/><line x1="18.7" y1="18.7" x2="20.1" y2="20.1"/><line x1="3.9" y1="20.1" x2="5.3" y2="18.7"/><line x1="18.7" y1="5.3" x2="20.1" y2="3.9"/>
+        </g>
+      </svg>
+    </button>
+    <button class="burger" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
-</nav>
+</header>
 
-<div class="about-page">
-  <div class="wrap">
+<div class="menu" id="menu">
+  <a class="menu-link" href="index.html" style="--i:0"><span>00</span>Home</a>
+  <a class="menu-link" href="index.html#pipeline" style="--i:1"><span>02</span>Experience</a>
+  <a class="menu-link" href="index.html#work" style="--i:2"><span>03</span>Work</a>
+  <a class="menu-link" href="index.html#research" style="--i:3"><span>04</span>Research</a>
+  <a class="menu-link" href="about.html" style="--i:4"><span>¶</span>Long story</a>
+  <div class="menu-foot">
+    <a href="mailto:bwagh3@gmail.com">bwagh3@gmail.com</a>
+    <a href="https://www.linkedin.com/in/bwaghuw" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/bhagyashreewagh" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
 
-    <h1 class="about-heading">About me</h1>
-
-    <div class="tags">
-      <span class="tag coral">🎓 UW iSchool</span>
-      <span class="tag sage">🏆 Richard Tapia Scholar</span>
-      <span class="tag lavender">🤖 ML Geek</span>
-    </div>
-
-    <div class="about-hero">
-      <div class="about-hero-text about-body">
-        <p>Hi, I'm Bhagyashree. I graduated from the <strong>University of Washington (UW)</strong> in June 2026 with a Master's in Information Management, focused on Data Science. I just started at <strong>C3 AI</strong> as a Forward Deployed Engineer in Redwood City. I'd love to connect if you're building something interesting.</p>
+<main class="article" id="main">
+  <header class="article-head">
+    <div class="wrap about-intro">
+      <div>
+        <a class="back" href="index.html"><span>←</span> back home</a>
+        <p class="eyebrow"><span class="idx">01</span><span class="bar"></span>readme.md · the long version</p>
+        <h1 class="article-title" data-split>About <em>me.</em></h1>
+        <div class="stickers" data-stagger>
+          <span class="sticker" data-reveal style="--sc:#ffab94;--r:-2deg">🎓 UW iSchool</span>
+          <span class="sticker" data-reveal style="--sc:#8ef0dc;--r:1.5deg">🏆 Richard Tapia Scholar</span>
+          <span class="sticker" data-reveal style="--sc:#c9b8ff;--r:-1deg">🤖 ML Geek</span>
+        </div>
+        <p class="article-lede" data-reveal>Hi, I'm Bhagyashree. I graduated from the <strong>University of Washington (UW)</strong> in June 2026 with a Master's in Information Management, focused on Data Science. I just started at <strong>C3 AI</strong> as a Forward Deployed Engineer in Redwood City. I'd love to connect if you're building something interesting.</p>
       </div>
-      <div class="about-photo">
-        <img src="assets/tapia-photo.jpg" alt="Bhagyashree Wagh at Tapia Conference 2025" />
-      </div>
+      <figure class="polaroid" data-reveal="scale">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/shots/tapia.jpg" alt="Bhagyashree Wagh at Tapia Conference 2025" width="800" height="1067" fetchpriority="high" />
+        <figcaption>Dallas, Tapia '25 ✨</figcaption>
+      </figure>
     </div>
+  </header>
 
-    <div class="about-body">
+  <div class="wrap article-body">
+    <aside class="toc-wrap" aria-label="On this page"><p class="toc-label">chapters</p><ol class="toc"></ol></aside>
+    <div class="prose">
 
-      <span class="section-label">Where it started — University of Mumbai</span>
 
-      <p>Before any of this, I completed my <strong>Bachelor of Engineering in Electronics and Telecommunications</strong> at the <strong>University of Mumbai</strong>, graduating with a GPA of 3.96. I also completed a minor's degree in Data Analytics alongside my engineering degree, covering topics like Data Warehousing, Applied Statistics, Descriptive and Predictive Analytics, Big Data Analytics, and Business Analytics for Industries. That combination of engineering foundations and data thinking shaped a lot of how I approach problems today. During undergrad, I also led editorial work for clubs I genuinely cared about: one focused on teaching Java and coding to undergraduates, and another centered on community impact initiatives like blood donation drives, tree plantation, and beach cleaning.</p>
+      <span class="section-label">University of Mumbai</span>
 
-      <p>My first industry experience came through an internship at <strong>Reliance Infrastructure</strong>, where I worked on backend systems for the real estate operations team. Through query optimization and caching, I brought down API response times by 25%, which meant the backend was returning data to the real estate ops team noticeably faster. I also got to present my findings to senior leadership, which was a formative experience early in my career.</p>
+      <p>Before any of this, I completed my <strong>Bachelor of Engineering in Electronics and Telecommunications</strong> at the <strong>University of Mumbai</strong>, graduating with a GPA of 3.96. I also completed a minor's degree in Data Analytics alongside my engineering degree, covering topics like Data Warehousing, Applied Statistics, Descriptive and Predictive Analytics, Big Data Analytics, and Business Analytics for Industries. During undergrad, I also led editorial work for clubs I cared about: one focused on teaching Java and coding to undergraduates, and another centered on community impact initiatives like blood donation drives, tree plantation, and beach cleaning.</p>
 
-      <span class="section-label">Building at scale — ZS Associates</span>
+      <p>My first industry experience came through an internship at <strong>Reliance Infrastructure</strong>, where I worked on backend systems for the real estate operations team. Through query optimization and caching, I brought down API response times by 25%. I also got to present my findings to senior leadership.</p>
+
+      <span class="section-label">ZS Associates</span>
 
       <p>After graduating, I spent over two years as a <strong>Data Engineer at ZS Associates</strong>, working on large-scale healthcare and oncology analytics for pharma clients including AstraZeneca. My work involved building and owning ETL pipelines on AWS to ingest multi-terabyte healthcare datasets, automating manual workflows using Airflow with schema-drift monitoring and SLA-based failure alerts, and optimizing Redshift schemas for more than ten high-volume fact tables, which brought average query latency down from 15 seconds to 6 seconds. I also built XGBoost-based demand forecasting models that improved forecast accuracy by 12% over baseline statistical methods, and delivered Tableau dashboards for pharma stakeholders covering brand performance, market opportunity, drug persistence, and compliance metrics. Watching data directly shape the decisions behind oncology drug launches made me want to go deeper, and that is what pushed me toward graduate school.</p>
 
       <span class="section-label">Graduate school at UW</span>
 
-      <p>At the University of Washington, I invested in a curriculum that stretched across both the theory and practice of data science. Highlights include <strong>Advanced Machine Learning through the Paul G. Allen School of Computer Science</strong>, along with Data Science, Building and Applying LLMs, Cloud Computing and AI, Cybersecurity Foundations, Business Intelligence, Relational Database Management Systems, and Social Media Data Mining. Across two years, the coursework consistently pushed me to think about data problems from multiple dimensions, not just the engineering side.</p>
+      <p>At the University of Washington, I took courses across both the theory and practice of data science, including <strong>Advanced Machine Learning through the Paul G. Allen School of Computer Science</strong>, Data Science, Building and Applying LLMs, Cloud Computing and AI, Cybersecurity Foundations, Business Intelligence, Relational Database Management Systems, and Social Media Data Mining.</p>
 
-      <p>Alongside coursework, I was a <strong>Research Software Engineer at the UW eScience Institute</strong>, contributing to open-source projects led by research scientists. On the infrastructure side, I architected AWS infrastructure for deploying a containerized Django application supporting ML workloads, and automated 95% of deployment workflows using Pulumi and GitHub Actions CI/CD. I also built an end-to-end Azure data pipeline to ingest AI usage logs from LLMaven, an open-source LLM gateway built on LiteLLM, processing over 13,000 research sessions and visualizing model usage patterns, cost trends, and session behavior for the NAIRR initiative. Additionally, I deployed a FastAPI onboarding service to Hugging Face Spaces as part of the NAIRR RSE Plugins Sandbox Demo, a US national initiative providing researchers with AI computing resources.</p>
+      <p>Alongside coursework, I was a <strong>Research Software Engineer at the UW eScience Institute</strong>, contributing to open-source projects led by research scientists. On the infrastructure side, I architected AWS infrastructure for deploying a containerized Django application supporting ML workloads, and automated 95% of deployment workflows using Pulumi and GitHub Actions CI/CD. I also built an end-to-end Azure data pipeline to ingest AI usage logs from LLMaven, an open-source LLM gateway built on LiteLLM, processing over 13,000 research sessions and visualizing model usage patterns, cost trends, and session behavior for NAIRR, a US national initiative that gives researchers AI computing resources. For its RSE Plugins Sandbox Demo, I deployed a FastAPI onboarding service to Hugging Face Spaces.</p>
 
       <p>I also served as a <strong>Graduate Teaching Assistant at UW's Global Innovation Exchange (GIX)</strong> for courses in Planning and Managing Hardware and Software Development, Hardware and Software Lab, and Programming for Digital and Physical User Interfaces.</p>
 
@@ -138,7 +107,7 @@
 
       <span class="section-label">C3 AI</span>
 
-      <p>In September 2026, I joined <strong>C3 AI</strong> as a <strong>Forward Deployed Engineer</strong>, working on-site in Redwood City. The role is pretty much what it sounds like: you go into a customer's environment, figure out what they actually need, and build it. No layers of abstraction, just you and the problem. I wanted something where I'd have to think fast and ship fast, and this is that.</p>
+      <p>In September 2026, I joined <strong>C3 AI</strong> as a <strong>Forward Deployed Engineer</strong>, working on-site in Redwood City. The role is pretty much what it sounds like: you go into a customer's environment, figure out what they actually need, and build it. I wanted something where I'd have to think fast and ship fast, and this is that.</p>
 
       <span class="section-label">Research and publications</span>
 
@@ -146,22 +115,36 @@
 
       <span class="section-label">Leadership and community</span>
 
-      <p>I was selected as a <strong>Richard Tapia Scholar</strong>, one of eight students from the UW Information School chosen to attend the Tapia Celebration of Diversity in Computing 2025 in Dallas, fully sponsored by the UW iSchool IDEAS program. I represented the iSchool as an ambassador at one of the most impactful computing conferences focused on diversity in tech. I also served as a <strong>Senator for the Graduate and Professional Student Senate (GPSS)</strong> at UW, as a <strong>Student Leadership Council Board Member</strong> at the UW iSchool, and as <strong>President of a mental health advocacy club</strong> on campus. These roles reinforced something I believe strongly: that being a good engineer and showing up for your community are not separate things.</p>
+      <p>I was selected as a <strong>Richard Tapia Scholar</strong>, one of eight students from the UW Information School chosen to attend the Tapia Celebration of Diversity in Computing 2025 in Dallas, fully sponsored by the UW iSchool IDEAS program. I represented the iSchool there as an ambassador. I also served as a <strong>Senator for the Graduate and Professional Student Senate (GPSS)</strong> at UW, as a <strong>Student Leadership Council Board Member</strong> at the UW iSchool, and as <strong>President of a mental health advocacy club</strong> on campus. I think showing up for your community is part of being a good engineer.</p>
 
       <span class="section-label">Outside of work</span>
 
-      <p>I like to read in my free time, and there is a line I keep coming back to: <em>we don't grow when things are easy; we grow when we're challenged.</em> I carry that with me to every project, every role, and every new room I walk into.</p>
-
+      <p>I like to read in my free time, and there is a line I keep coming back to: <em>we don't grow when things are easy; we grow when we're challenged.</em></p>
     </div>
   </div>
-</div>
 
+  <section class="page-cta">
+    <div class="wrap">
+      <p class="eyebrow"><span class="idx">08</span><span class="bar"></span>sink()</p>
+      <h2 data-split>Say <em>hello.</em></h2>
+      <div class="row" data-reveal>
+        <button class="btn btn-primary" data-copy="bwagh3@gmail.com" data-magnetic data-cursor="Copy"><span class="roll"><span data-text="bwagh3@gmail.com">bwagh3@gmail.com</span></span><span class="btn-ico" aria-hidden="true">⧉</span></button>
+        <a class="btn btn-ghost" href="index.html#work" data-magnetic><span class="roll"><span data-text="See my work">See my work</span></span><span class="btn-ico" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
 
-<footer>© 2026 Bhagyashree Wagh</footer>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Bhagyashree Wagh</span>
+    <span class="live"><span class="live-dot"></span>Redwood City · <span data-clock>--:--</span></span>
+    <button data-palette-open>press <kbd class="kbd-mod">⌘</kbd> <kbd>K</kbd> to jump anywhere</button>
+    <a href="#top">back to top ↑</a>
+  </div>
+</footer>
 
-<script>
-function toggleTheme(){const dark=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',dark?'light':'dark');localStorage.setItem('theme',dark?'light':'dark');document.querySelectorAll('.theme-toggle').forEach(b=>b.textContent=dark?'🌙':'☀️');}
-(function(){const dark=document.documentElement.getAttribute('data-theme')==='dark';document.querySelectorAll('.theme-toggle').forEach(b=>b.textContent=dark?'☀️':'🌙');})();
-</script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="js/core.js" defer></script>
 </body>
 </html>
