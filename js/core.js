@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════
    CORE: shared behaviour for every page
-   smooth scroll · theme · nav · magnetic · reveals
+   smooth scroll · theme · nav · cursor · magnetic · reveals
    command palette · copy + confetti · clock · reading toc
 ════════════════════════════════════════════════════════════ */
 (() => {
@@ -48,7 +48,7 @@
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  /* ── Injected UI: progress, toast, palette ──────────── */
+  /* ── Injected UI: progress, cursor, toast, palette ──── */
   const progress = document.createElement('div');
   progress.className = 'progress'; progress.setAttribute('aria-hidden', 'true');
   document.body.prepend(progress);
@@ -69,13 +69,12 @@
   function applyTheme(t, remember = true) {
     root.setAttribute('data-theme', t);
     if (remember) { try { localStorage.setItem('theme', t); } catch (e) {} }
-    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f4f4f4' : '#0a0a0a');
+    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f6efe4' : '#0e0a13');
     dispatchEvent(new CustomEvent('themechange', { detail: t }));
   }
-  if (metaTheme) metaTheme.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#f4f4f4' : '#0a0a0a');
+  if (metaTheme) metaTheme.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#f6efe4' : '#0e0a13');
   // Follow the system setting until the visitor picks a theme themselves
-  const sysLight = matchMedia('(prefers-color-scheme: light)');
-  sysLight.addEventListener('change', (e) => {
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
     let saved = null;
     try { saved = localStorage.getItem('theme'); } catch (err) {}
     if (!saved) applyTheme(e.matches ? 'light' : 'dark', false);
@@ -184,6 +183,39 @@
     setTimeout(() => SITE.scrollTo(target), root.classList.contains('menu-open') ? 350 : 0);
   });
 
+  /* ── Custom cursor ──────────────────────────────────── */
+  if (fine && !reduce) {
+    root.classList.add('has-cursor');
+    const c = document.createElement('div');
+    c.className = 'cursor is-out'; c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div>';
+    document.body.appendChild(c);
+    const dot = c.querySelector('.cursor-dot'), ring = c.querySelector('.cursor-ring'), label = c.querySelector('.cursor-label');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      c.classList.remove('is-out');
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => c.classList.add('is-out'));
+    document.documentElement.addEventListener('mouseleave', () => c.classList.add('is-out'));
+    addEventListener('pointerdown', () => c.classList.add('is-down'));
+    addEventListener('pointerup', () => c.classList.remove('is-down'));
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target.closest('[data-cursor], a, button, .pr, input, label');
+      const text = t && t.dataset ? t.dataset.cursor : '';
+      label.textContent = text || '';
+      c.classList.toggle('has-label', !!text);
+      c.classList.toggle('is-hover', !!t && !text);
+    });
+    SITE.onFrame((t, dt) => {
+      const k = 1 - Math.pow(0.0008, dt);
+      rx += (mx - rx) * k; ry += (my - ry) * k;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    });
+  }
+
   /* ── Magnetic elements ──────────────────────────────── */
   if (fine && !reduce) {
     document.querySelectorAll('[data-magnetic]').forEach((el) => {
@@ -277,13 +309,13 @@
   /* ── Copy + confetti ────────────────────────────────── */
   function confetti(x, y) {
     if (reduce) return;
-    const cs = getComputedStyle(root);
-    const colors = ['--accent', '--accent', '--text', '--muted'].map((v) => cs.getPropertyValue(v).trim());
-    for (let i = 0; i < 22; i++) {
+    const colors = ['#ffb547', '#ff7657', '#a98bff', '#5eead4', '#f4ede2'];
+    for (let i = 0; i < 26; i++) {
       const p = document.createElement('span');
       p.className = 'confetti';
       p.style.background = colors[i % colors.length];
       p.style.left = x + 'px'; p.style.top = y + 'px';
+      if (i % 3 === 0) p.style.borderRadius = '50%';
       document.body.appendChild(p);
       const a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 160;
       const dx = Math.cos(a) * v, dy = Math.sin(a) * v - 80;
@@ -340,13 +372,13 @@
     { g: 'Projects', i: '→', l: 'Catch Up Club', k: 'lectures study agents', run: nav2('projects/catchup.html') },
     { g: 'Projects', i: '→', l: 'Multimodal AI Healthcare', k: 'medical agents', run: nav2('projects/multimodal.html') },
     { g: 'Projects', i: '→', l: 'AI News Agent', k: 'sentiment nlp', run: nav2('projects/news-agent.html') },
-    { g: 'Pages', i: '→', l: 'About me (full story)', k: 'story bio', run: nav2('about.html') },
+    { g: 'Projects', i: '¶', l: 'About me (full story)', k: 'story bio', run: nav2('about.html') },
     { g: 'Actions', i: '⧉', l: 'Copy email address', k: 'mail contact', h: EMAIL, run: () => SITE.copy(EMAIL) },
-    { g: 'Actions', i: '◐', l: 'Switch light / dark', k: 'theme mode', run: () => SITE.toggleTheme() },
+    { g: 'Actions', i: '◐', l: 'Toggle light / dark', k: 'theme mode', run: () => SITE.toggleTheme() },
     { g: 'Actions', i: '↑', l: 'Back to top', run: () => (onHome ? SITE.scrollTo(0) : scrollTo({ top: 0 })) },
-    { g: 'Links', i: 'in', l: 'LinkedIn', h: '↗', run: ext('https://www.linkedin.com/in/bwaghuw') },
-    { g: 'Links', i: 'gh', l: 'GitHub', h: '↗', run: ext('https://github.com/bhagyashreewagh') },
-    { g: 'Links', i: 'ar', l: 'Paper on arXiv', h: '↗', run: ext('https://arxiv.org/abs/2605.00253') },
+    { g: 'Elsewhere', i: 'in', l: 'LinkedIn', h: '↗', run: ext('https://www.linkedin.com/in/bwaghuw') },
+    { g: 'Elsewhere', i: 'gh', l: 'GitHub', h: '↗', run: ext('https://github.com/bhagyashreewagh') },
+    { g: 'Elsewhere', i: 'ar', l: 'Paper on arXiv', h: '↗', run: ext('https://arxiv.org/abs/2605.00253') },
   ];
   const pal = document.createElement('div');
   pal.className = 'palette';
@@ -450,6 +482,7 @@
     });
   }
 
-  /* ── Console note ───────────────────────────────────── */
-  console.log('Hi! Thanks for looking. ' + EMAIL);
+  /* ── Hello, fellow engineer ─────────────────────────── */
+  console.log('%c hi there 👋 ', 'font:600 14px/2.2 ui-sans-serif,system-ui;background:linear-gradient(90deg,#ffb547,#ff7657,#a98bff);color:#140d1a;border-radius:8px;padding:2px 12px');
+  console.log('%cLooking at the source? It\'s plain HTML, CSS and JavaScript, no framework.\nSay hi → ' + EMAIL, 'font:12px/1.7 ui-monospace,monospace;color:#958ba1');
 })();

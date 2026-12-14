@@ -3,18 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bhagyashree Wagh · Forward Deployed Engineer at C3 AI</title>
-  <meta name="description" content="Bhagyashree (Shree) Wagh is a Forward Deployed Engineer at C3 AI. She has spent the last few years building data systems across pharma, semiconductors, and research." />
-  <meta name="theme-color" content="#0a0a0a" />
+  <title>Bhagyashree Wagh · Software and Data Engineer</title>
+  <meta name="description" content="Bhagyashree (Shree) Wagh is a software and data engineer, currently a Forward Deployed Engineer at C3 AI. Data pipelines, recommendation systems and LLM infrastructure." />
+  <meta name="theme-color" content="#0e0a13" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Bhagyashree Wagh, Forward Deployed Engineer at C3 AI" />
-  <meta property="og:description" content="I build data systems worth trusting. Pipelines, recommender systems, LLM observability and AI apps." />
+  <meta property="og:title" content="Bhagyashree Wagh, Software and Data Engineer" />
+  <meta property="og:description" content="I build data pipelines, recommenders, and LLM infrastructure." />
   <meta property="og:image" content="assets/shots/portrait.jpg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);d.classList.add('js');})();</script>
+  <script>
+    (function(){
+      var d=document.documentElement,t=null;
+      try{t=localStorage.getItem('theme')}catch(e){}
+      if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+      d.setAttribute('data-theme',t);
+      d.classList.add('js');
+      var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches,s=null;
+      try{s=sessionStorage.getItem('booted')}catch(e){}
+      if(!r&&!s&&!location.hash)d.classList.add('is-loading');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/core.css" />
   <link rel="stylesheet" href="css/home.css" />
 </head>
@@ -22,9 +33,21 @@
 
 <a class="skip" href="#about">Skip to content</a>
 
+<!-- ═══════════ BOOT LOADER ═══════════ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-log"></div>
+    <div class="loader-row">
+      <div class="loader-count">000</div>
+      <div class="loader-name">Bhagyashree Wagh</div>
+    </div>
+    <div class="loader-bar"><i></i></div>
+  </div>
+</div>
+
 <!-- ═══════════ NAV ═══════════ -->
 <header class="nav" id="nav">
-  <a href="#top" class="nav-logo" aria-label="Bhagyashree Wagh, back to top"><span class="dot" aria-hidden="true"></span>Bhagyashree Wagh</a>
+  <a href="#top" class="nav-logo" aria-label="Shree, back to top">shree<span class="dot"></span></a>
   <nav class="nav-links" aria-label="Primary">
     <span class="nav-pill" aria-hidden="true"></span>
     <a href="#about" data-nav>About</a>
@@ -35,8 +58,8 @@
   </nav>
   <div class="nav-actions">
     <button class="kbd-btn" data-palette-open aria-label="Open command menu"><span class="kbd-mod">⌘</span>K</button>
-    <button class="theme-btn" data-theme-toggle aria-label="Switch between light and dark mode">
-      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle light and dark mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
         <defs><mask id="tmask"><rect x="-12" y="-12" width="48" height="48" fill="#fff"/><circle class="t-cut" cx="17" cy="7" r="7" fill="#000"/></mask></defs>
         <circle class="t-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#tmask)"/>
         <g class="t-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -50,13 +73,11 @@
 </header>
 
 <div class="menu" id="menu">
-  <nav class="menu-links" aria-label="Menu">
-    <a class="menu-link" href="#about" style="--i:0">About<span>→</span></a>
-    <a class="menu-link" href="#pipeline" style="--i:1">Experience<span>→</span></a>
-    <a class="menu-link" href="#work" style="--i:2">Projects<span>→</span></a>
-    <a class="menu-link" href="#research" style="--i:3">Research<span>→</span></a>
-    <a class="menu-link" href="#contact" style="--i:4">Contact<span>→</span></a>
-  </nav>
+  <a class="menu-link" href="#about" style="--i:0"><span>01</span>About</a>
+  <a class="menu-link" href="#pipeline" style="--i:1"><span>02</span>Experience</a>
+  <a class="menu-link" href="#work" style="--i:2"><span>03</span>Projects</a>
+  <a class="menu-link" href="#research" style="--i:3"><span>04</span>Research</a>
+  <a class="menu-link" href="#contact" style="--i:4"><span>08</span>Contact</a>
   <div class="menu-foot">
     <a href="mailto:bwagh3@gmail.com">bwagh3@gmail.com</a>
     <a href="https://www.linkedin.com/in/bwaghuw" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -71,122 +92,178 @@
   <canvas class="hero-canvas" id="signal" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-hello" data-intro style="--d:100ms">Hi, I'm Bhagyashree <span class="wave" aria-hidden="true">👋</span></p>
-      <h1 class="hero-title" aria-label="I build data systems worth trusting."><span class="hl">I build data</span> <span class="hl">systems worth</span> <span class="hl">trusting<span class="stop">.</span></span></h1>
-      <p class="hero-sub" data-intro style="--d:900ms"><b>Forward Deployed Engineer at C3 AI.</b> I've spent the last few years building data systems across pharma, semiconductors, and research. I like working on problems where the data actually matters.</p>
-      <div class="hero-ctas" data-intro style="--d:1050ms">
-        <a href="#work" class="btn btn-primary no-rot" data-magnetic>
+      <p class="hero-hello" data-intro style="--d:150ms">Hi, I'm Bhagyashree <span class="wave" aria-hidden="true">👋</span></p>
+      <h1 class="hero-title" aria-label="I build data pipelines, recommenders, and LLM infrastructure."><span class="hl">I build data</span> <span class="hl">pipelines,</span> <span class="hl">recommenders, and</span> <span class="hl"><em>LLM infrastructure.</em></span></h1>
+      <p class="hero-sub" data-intro style="--d:1150ms">
+        <b>Software and Data Engineer</b>, currently a Forward Deployed Engineer at C3 AI, where I'm building predictive maintenance on industrial sensor data. Before this I worked on healthcare data pipelines at ZS Associates, a recommendation engine at Applied Materials, and LLM tooling and retrieval at the UW eScience Institute.
+      </p>
+      <div class="hero-aka" data-intro style="--d:1300ms">
+        <span>also known as</span><span class="arrow">→</span>
+        <span class="roller" aria-live="off"><span class="roller-track">
+          <span>software and data engineer</span>
+          <span>forward deployed engineer</span>
+          <span>research software engineer</span>
+          <span>UW iSchool alum</span>
+          <span>Tapia scholar</span>
+        </span></span>
+      </div>
+      <div class="hero-ctas" data-intro style="--d:1450ms">
+        <a href="#work" class="btn btn-primary" data-magnetic>
           <span class="roll"><span data-text="See my work">See my work</span></span>
-          <span class="btn-ico" aria-hidden="true">↓</span>
+          <span class="btn-ico" aria-hidden="true">↘</span>
         </a>
         <a href="#contact" class="btn btn-ghost" data-magnetic>
           <span class="roll"><span data-text="Get in touch">Get in touch</span></span>
-          <span class="btn-ico" aria-hidden="true">→</span>
+          <span class="btn-ico" aria-hidden="true">✦</span>
         </a>
       </div>
     </div>
 
-    <div class="hero-visual" data-intro style="--d:250ms">
+    <div class="hero-visual" data-intro style="--d:300ms">
       <figure class="portrait">
-        <img src="assets/shots/portrait.jpg" alt="Bhagyashree Wagh wearing her UW Information School graduation stole" width="776" height="1100" fetchpriority="high" />
+        <img src="assets/shots/portrait.jpg" alt="Bhagyashree Wagh in golden-hour light, wearing her UW Information School graduation stole" width="776" height="1100" fetchpriority="high" />
         <div class="pixels" aria-hidden="true"></div>
+        <div class="portrait-glare" aria-hidden="true"></div>
       </figure>
-      <div class="portrait-cap"><span>Redwood City, CA</span><span class="live"><span class="live-dot"></span><span data-clock>--:--</span></span></div>
-    </div>
-  </div>
-  <div class="hero-cue" aria-hidden="true">Scroll<span class="cue-line"></span></div>
-</section>
+      <div class="portrait-cap" aria-hidden="true"><span>IMG_shree.jpg</span><span><b>●</b> 100% loaded</span></div>
 
-<!-- ═══════════ WORKED WITH ═══════════ -->
-<section class="logos" aria-label="Places I've worked">
-  <div class="wrap"><p class="logos-label">Worked with</p></div>
-  <div class="band">
-    <div class="band-inner">
-      <div class="track">
-        <span class="tk">C3 AI</span><i class="tk-sep"></i>
-        <span class="tk">Applied Materials</span><i class="tk-sep"></i>
-        <span class="tk">UW eScience Institute</span><i class="tk-sep"></i>
-        <span class="tk">ZS Associates</span><i class="tk-sep"></i>
-        <span class="tk">Reliance Infrastructure</span><i class="tk-sep"></i>
+      <div class="chip chip-a" data-depth="18"><span class="chip-inner">📍 Redwood City, CA</span></div>
+      <div class="chip chip-c" data-depth="22"><span class="chip-inner">🏆 Richard Tapia Scholar</span></div>
+
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 104 104">
+          <defs><path id="stampPath" d="M52,52 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+          <text><textPath href="#stampPath" textLength="262" lengthAdjust="spacing">software &amp; data engineer ✦ </textPath></text>
+        </svg>
+        <span class="stamp-core">✦</span>
       </div>
     </div>
   </div>
+  <div class="hero-cue" aria-hidden="true">scroll<span class="cue-line"></span></div>
 </section>
+
+<!-- ═══════════ TICKER ═══════════ -->
+<div class="ticker" aria-label="Highlights">
+  <div class="band band-a">
+    <div class="band-inner">
+      <div class="track">
+        <span class="tk"><b>13,000+</b> LLM sessions processed</span><span class="tk-sep">✦</span>
+        <span class="tk">Recall@10 <b>+16%</b></span><span class="tk-sep">✦</span>
+        <span class="tk"><b>+28%</b> catalog coverage</span><span class="tk-sep">✦</span>
+        <span class="tk"><b>95%</b> of deployments automated</span><span class="tk-sep">✦</span>
+        <span class="tk"><b>+12%</b> forecast accuracy</span><span class="tk-sep">✦</span>
+        <span class="tk"><b>60×</b> HPC speedup</span><span class="tk-sep">✦</span>
+        <span class="tk"><b>1</b> arXiv paper</span><span class="tk-sep">✦</span>
+        <span class="tk"><b>100%</b> SLA compliance</span><span class="tk-sep">✦</span>
+      </div>
+    </div>
+  </div>
+  <div class="band band-b" aria-hidden="true">
+    <div class="band-inner">
+      <div class="track">
+        <span class="tk">Python</span><span class="tk-sep">∿</span><span class="tk">Spark</span><span class="tk-sep">∿</span><span class="tk">Kafka</span><span class="tk-sep">∿</span><span class="tk">Airflow</span><span class="tk-sep">∿</span><span class="tk">AWS</span><span class="tk-sep">∿</span><span class="tk">Azure</span><span class="tk-sep">∿</span><span class="tk">Pulumi</span><span class="tk-sep">∿</span><span class="tk">Redshift</span><span class="tk-sep">∿</span><span class="tk">React</span><span class="tk-sep">∿</span><span class="tk">FastAPI</span><span class="tk-sep">∿</span><span class="tk">LangChain</span><span class="tk-sep">∿</span><span class="tk">Claude</span><span class="tk-sep">∿</span><span class="tk">RAG</span><span class="tk-sep">∿</span><span class="tk">Streamlit</span><span class="tk-sep">∿</span>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ═══════════ 01 · ABOUT ═══════════ -->
 <section class="section about" id="about">
   <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="idx">01</span>About</p>
-    </header>
-    <p class="manifesto" data-scrub>My story with data really started at ZS Associates. Watching data and machine learning directly shape drug launch decisions made me realize how much I wanted to go deeper, and that's what pushed me to grad school.</p>
+    <p class="eyebrow"><span class="idx">01</span><span class="bar"></span>about</p>
+    <p class="manifesto" data-scrub>I'm a <strong>software and data engineer</strong>. Most of what I build sits between raw data and the decisions people make with it, and over time I've come to spend more of my attention on that middle layer than on the model at the end. Right now that means <strong>predictive maintenance at C3 AI</strong>, where the raw data is sensor readings from industrial equipment.</p>
 
     <div class="about-grid">
-      <figure class="about-photo" data-reveal>
+      <figure class="polaroid" data-reveal="scale">
+        <span class="tape" aria-hidden="true"></span>
         <img src="assets/shots/tapia.jpg" alt="Bhagyashree at the Tapia Conference 2025 in Dallas, wearing her first-time attendee badge" width="800" height="1067" loading="lazy" />
-        <figcaption>Tapia Conference, Dallas, 2025</figcaption>
+        <figcaption>Tapia '25, Dallas</figcaption>
+        <span class="doodle" aria-hidden="true">♡</span>
       </figure>
 
-      <div class="about-copy" data-reveal style="--d:120ms">
-        <p>At UW, that curiosity kept growing. I was a <strong>Research Software Engineer at the UW eScience Institute</strong>, contributing to open-source projects led by research scientists and deploying their ML pipelines on the cloud.</p>
-        <p>Over the summer of '25 I interned at <strong>Applied Materials</strong>, where I built a recommendation engine for semiconductor spare parts and took it end to end, from the model all the way to a deployed full-stack web app. That project really cemented my love for building data systems end to end.</p>
-        <p>Now I'm a <strong>Forward Deployed Engineer at C3 AI</strong> in Redwood City. The role is pretty much what it sounds like: you go into a customer's environment, figure out what they actually need, and build it.</p>
-        <a class="text-link" href="about.html">Read the full story <span aria-hidden="true">→</span></a>
+      <div class="codecard" data-reveal style="--d:120ms">
+        <div class="codecard-bar"><i></i><i></i><i></i><span>~/shree.json</span><em>● valid</em></div>
+<pre><code id="json"><span class="tk-p">{</span>
+  <span class="tk-k">"name"</span><span class="tk-p">:</span> <span class="tk-s">"Bhagyashree Wagh"</span><span class="tk-p">,</span>
+  <span class="tk-k">"goes_by"</span><span class="tk-p">:</span> <span class="tk-s">"Shree"</span><span class="tk-p">,</span>
+  <span class="tk-k">"based_in"</span><span class="tk-p">:</span> <span class="tk-s">"SF Bay Area, CA"</span><span class="tk-p">,</span>
+  <span class="tk-k">"role"</span><span class="tk-p">:</span> <span class="tk-s">"Software and Data Engineer"</span><span class="tk-p">,</span>
+  <span class="tk-k">"currently"</span><span class="tk-p">:</span> <span class="tk-s">"Forward Deployed Engineer @ C3 AI"</span><span class="tk-p">,</span>
+  <span class="tk-k">"education"</span><span class="tk-p">: [</span>
+    <span class="tk-s">"MS Information Management, UW '26 · 3.80"</span><span class="tk-p">,</span>
+    <span class="tk-s">"BE Electronics &amp; Telecom, Mumbai '22 · 3.96"</span>
+  <span class="tk-p">],</span>
+  <span class="tk-k">"works_on"</span><span class="tk-p">: [</span><span class="tk-s">"data pipelines"</span><span class="tk-p">,</span> <span class="tk-s">"time series"</span><span class="tk-p">,</span> <span class="tk-s">"recommenders"</span><span class="tk-p">,</span> <span class="tk-s">"LLM infra"</span><span class="tk-p">],</span>
+  <span class="tk-k">"stack"</span><span class="tk-p">: [</span><span class="tk-s">"Python"</span><span class="tk-p">,</span> <span class="tk-s">"SQL"</span><span class="tk-p">,</span> <span class="tk-s">"Spark"</span><span class="tk-p">,</span> <span class="tk-s">"Kafka"</span><span class="tk-p">,</span> <span class="tk-s">"Airflow"</span><span class="tk-p">,</span> <span class="tk-s">"AWS"</span><span class="tk-p">,</span> <span class="tk-s">"Azure"</span><span class="tk-p">],</span>
+  <span class="tk-k">"off_the_clock"</span><span class="tk-p">:</span> <span class="tk-s">"reading"</span>
+<span class="tk-p">}</span></code></pre>
       </div>
     </div>
 
     <div class="stats" data-inview>
       <div class="stat" style="--d:0ms">
         <div class="stat-num"><span data-count="13">13</span>k+</div>
-        <p class="stat-label">research sessions processed by my usage pipeline at UW eScience</p>
+        <p class="stat-label">LLM sessions processed by the usage pipeline I built at UW eScience</p>
       </div>
       <div class="stat" style="--d:120ms">
-        <div class="stat-num"><small>15s →</small><span data-count="6" data-from="15">6</span>s</div>
-        <p class="stat-label">average Redshift query time at ZS, after I reworked the schemas</p>
+        <div class="stat-num"><span data-count="60">60</span>×</div>
+        <p class="stat-label">faster after parallelizing about 470 forecasting models on a shared HPC cluster</p>
       </div>
       <div class="stat" style="--d:240ms">
         <div class="stat-num">+<span data-count="28">28</span>%</div>
-        <p class="stat-label">catalog coverage from my recommender at Applied Materials</p>
+        <p class="stat-label">catalog coverage on the Applied Materials recommendation engine</p>
       </div>
       <div class="stat" style="--d:360ms">
         <div class="stat-num"><span data-count="95">95</span>%</div>
-        <p class="stat-label">of deployment workflows automated at UW eScience</p>
+        <p class="stat-label">of deployments automated with Pulumi and GitHub Actions</p>
       </div>
+    </div>
+
+    <div class="about-cta" data-reveal>
+      <a href="about.html" class="btn btn-ghost" data-magnetic>
+        <span class="roll"><span data-text="Read the full story">Read the full story</span></span>
+        <span class="btn-ico" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 02 · EXPERIENCE ═══════════ -->
+<!-- ═══════════ 02 · PIPELINE ═══════════ -->
 <section class="section pipeline panel" id="pipeline">
   <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="idx">02</span>Experience</p>
-      <h2 class="sec-title" data-split>Where I've worked.</h2>
+    <header class="sec-head center">
+      <p class="eyebrow"><span class="idx">02</span><span class="bar"></span>experience</p>
+      <h2 class="sec-title" data-split>Where I've <em>worked.</em></h2>
     </header>
 
     <div class="dag" id="dag">
       <svg class="dag-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="dagGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+            <stop offset="0" style="stop-color:var(--amber)"/><stop offset=".45" style="stop-color:var(--coral)"/><stop offset=".8" style="stop-color:var(--violet)"/><stop offset="1" style="stop-color:var(--mint)"/>
+          </linearGradient>
+        </defs>
         <path class="dag-track"/>
         <path class="dag-flow"/>
         <g class="dag-head">
-          <circle class="dag-halo" r="8"/>
-          <circle class="dag-glow" r="14"/>
-          <circle class="dag-packet" r="4.5"/>
+          <circle class="dag-halo" r="9"/>
+          <circle class="dag-glow" r="16"/>
+          <circle class="dag-packet" r="5"/>
         </g>
       </svg>
 
       <ol class="stages">
         <li class="stage">
-          <div class="stage-node"><span>01</span></div>
+          <div class="stage-node"><span>01</span><span class="check">✓</span></div>
           <article class="stage-card">
             <div class="stage-head">
               <span class="logo-chip"><img src="assets/reliance-logo.svg" alt="Reliance Infrastructure" loading="lazy" /></span>
               <div><p class="stage-org">Reliance Infrastructure</p><h3 class="stage-role">Data Engineering Intern</h3></div>
             </div>
             <ul class="stage-points">
-              <li>Worked on backend systems for the real estate operations team.</li>
-              <li>Brought API response times down by <b>25%</b> with query optimization and caching.</li>
-              <li>Presented my findings to senior leadership.</li>
+              <li>Backend work for the real estate operations team.</li>
+              <li>Cut API response times by <b>25%</b> with query tuning and a caching layer.</li>
+              <li>Presented the results to senior leadership.</li>
             </ul>
             <ul class="tags"><li>Spring Boot</li><li>MySQL</li><li>SQL optimization</li></ul>
           </article>
@@ -194,34 +271,34 @@
         </li>
 
         <li class="stage">
-          <div class="stage-node"><span>02</span></div>
+          <div class="stage-node"><span>02</span><span class="check">✓</span></div>
           <article class="stage-card">
             <div class="stage-head">
               <span class="logo-chip sq"><img src="assets/zs-logo.png" alt="ZS Associates" loading="lazy" /></span>
-              <div><p class="stage-org">ZS Associates</p><h3 class="stage-role">Data Engineer</h3></div>
+              <div><p class="stage-org">ZS Associates · Pune</p><h3 class="stage-role">Business Technology Solutions Associate</h3></div>
             </div>
             <ul class="stage-points">
-              <li>Built and owned AWS ETL pipelines that took in multi-terabyte healthcare datasets for pharma clients, including AstraZeneca.</li>
-              <li>Reworked the Redshift schemas for more than ten high-volume fact tables. Average query time went from <b>15 seconds to 6</b>.</li>
-              <li>Built XGBoost demand forecasting models that were <b>12% more accurate</b> than the old statistical baseline.</li>
-              <li>Moved manual workflows to Airflow and added schema-drift monitoring and SLA alerts.</li>
+              <li>Built and maintained Python ETL pipelines that brought multi-terabyte healthcare datasets into AWS, and folded <b>seven manual steps</b> into a single Airflow workflow.</li>
+              <li>Led the data validation module, with schema-drift monitoring and SLA-based failure alerts.</li>
+              <li>Tuned Spark and SQL jobs to cut processing time by <b>25%</b> for metrics like brand performance, market opportunity, patient persistence and compliance.</li>
+              <li>Built and A/B tested XGBoost demand forecasts for oncology drug launches, <b>12%</b> more accurate than the statistical baseline.</li>
             </ul>
-            <ul class="tags"><li>Spark</li><li>Redshift</li><li>Airflow</li><li>AWS</li><li>Tableau</li></ul>
+            <ul class="tags"><li>Python</li><li>Airflow</li><li>Spark</li><li>AWS</li><li>XGBoost</li><li>Tableau</li></ul>
           </article>
           <div class="stage-when"><div class="stage-year">2022</div><p class="stage-dates">Jun 2022 – Aug 2024</p></div>
         </li>
 
         <li class="stage">
-          <div class="stage-node"><span>03</span></div>
+          <div class="stage-node"><span>03</span><span class="check">✓</span></div>
           <article class="stage-card">
             <div class="stage-head">
               <span class="logo-chip"><img src="assets/appliedmaterials-logo.svg" alt="Applied Materials" loading="lazy" /></span>
-              <div><p class="stage-org">Applied Materials</p><h3 class="stage-role">Data Science Intern</h3></div>
+              <div><p class="stage-org">Applied Materials · Santa Clara</p><h3 class="stage-role">Data Science Intern</h3></div>
             </div>
             <ul class="stage-points">
-              <li>Built an unsupervised recommendation system for the semiconductor spare parts catalog.</li>
-              <li>A lot of parts had little or no purchase history, so they got no recommendations at all. Fixing that raised catalog coverage by <b>28%</b> and cut zero-recommendation parts by <b>18%</b>.</li>
-              <li>It shipped to their customer-facing website by the end of the summer.</li>
+              <li>Built a recommendation engine on equipment purchase data from Applied Materials' <b>$1.59B</b> services business, refining the ranking and retrieval strategy over several iterations.</li>
+              <li>Widened the candidate set for cold-start parts, which raised catalog coverage by <b>28%</b> and cut zero-recommendation items by <b>18%</b>. I presented the results and trade-offs to the engineering team.</li>
+              <li>Shipped a React and FastAPI app that serves recommendations in real time, deployed through Jenkins CI/CD and validated with QA.</li>
             </ul>
             <ul class="tags"><li>Recommender systems</li><li>React</li><li>FastAPI</li><li>Jenkins CI/CD</li></ul>
           </article>
@@ -229,83 +306,92 @@
         </li>
 
         <li class="stage">
-          <div class="stage-node"><span>04</span></div>
+          <div class="stage-node"><span>04</span><span class="check">✓</span></div>
           <article class="stage-card">
             <div class="stage-head">
               <span class="logo-chip"><img src="assets/escience-logo.png" alt="UW eScience Institute" loading="lazy" /></span>
-              <div><p class="stage-org">eScience Institute, UW</p><h3 class="stage-role">Research Software Engineer</h3></div>
+              <div><p class="stage-org">eScience Institute, UW · Seattle</p><h3 class="stage-role">Research Software Engineer</h3></div>
             </div>
             <ul class="stage-points">
-              <li>Set up the AWS infrastructure for a containerized Django app running ML workloads, and automated <b>95%</b> of deployments with Pulumi and GitHub Actions.</li>
-              <li>Built an Azure pipeline for usage logs from LLMaven, an open-source LLM gateway. It covers more than <b>13,000</b> research sessions.</li>
-              <li>Deployed a FastAPI onboarding service to Hugging Face Spaces for the NAIRR RSE Plugins Sandbox demo.</li>
+              <li>Designed the AWS infrastructure for a containerized ML application and automated <b>95%</b> of deployments with Pulumi and GitHub Actions.</li>
+              <li>Containerized LLMaven, an open-source LLM gateway built on LiteLLM, and streamed its usage logs through Kafka on Kubernetes into an Azure pipeline covering <b>13,000+</b> sessions.</li>
+              <li>Built a RAG pipeline with OLMo, LangChain and Qdrant on multimodal insect data. Tuning the chunking and embeddings improved Recall@10 by <b>16%</b> over a vanilla baseline.</li>
             </ul>
-            <ul class="tags"><li>Kafka</li><li>Pulumi</li><li>AWS</li><li>Azure</li><li>RAG</li></ul>
+            <ul class="tags"><li>AWS</li><li>Pulumi</li><li>Kafka</li><li>Kubernetes</li><li>Azure</li><li>RAG</li></ul>
           </article>
           <div class="stage-when"><div class="stage-year">2025</div><p class="stage-dates">Sep 2025 – Jun 2026</p></div>
         </li>
 
         <li class="stage stage--live">
-          <div class="stage-node"><span>05</span></div>
+          <div class="stage-node"><span>05</span><span class="check">✓</span></div>
           <article class="stage-card">
-            <span class="now-badge"><span class="live-dot"></span>Now</span>
             <div class="stage-head">
               <span class="logo-chip"><img src="assets/c3ai-logo.svg" alt="C3 AI" loading="lazy" /></span>
               <div><p class="stage-org">C3 AI · Redwood City</p><h3 class="stage-role">Forward Deployed Engineer</h3></div>
+              <span class="live-badge"><span class="live-dot"></span>NOW</span>
             </div>
-            <p class="stage-note">I joined in September 2026 and work on-site in Redwood City. I wanted something where I'd have to think fast and ship fast, and this is that.</p>
-            <ul class="tags"><li>Enterprise AI</li><li>Full-stack</li><li>Applied AI</li></ul>
+            <ul class="stage-points">
+              <li>Building a predictive asset maintenance solution on the C3 AI platform, bringing together sensor data, asset hierarchies and ML workflows to catch equipment failures early.</li>
+              <li>Developing time-series pipelines across PostgreSQL, Cassandra and Microsoft Fabric for large-scale industrial data.</li>
+              <li>Own production support and platform upgrades for energy, utilities and public-sector deployments, including P0/P1 incidents and schema migrations, with <b>100%</b> SLA compliance.</li>
+            </ul>
+            <ul class="tags"><li>C3 AI Platform</li><li>Time series</li><li>PostgreSQL</li><li>Cassandra</li><li>Microsoft Fabric</li></ul>
           </article>
           <div class="stage-when"><div class="stage-year">2026</div><p class="stage-dates">Sep 2026 – present</p></div>
         </li>
       </ol>
+      <div class="run-status" aria-hidden="true">
+        <span class="rs-dot"></span><span class="rs-text">2019 → now</span><span class="rs-bar"><i></i></span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 03 · PROJECTS ═══════════ -->
+<!-- ═══════════ 03 · WORK ═══════════ -->
 <section class="section work" id="work">
   <div class="wrap">
     <header class="sec-head">
-      <p class="eyebrow"><span class="idx">03</span>Projects</p>
-      <h2 class="sec-title" data-split>Things I've built.</h2>
+      <p class="eyebrow"><span class="idx">03</span><span class="bar"></span>projects</p>
+      <h2 class="sec-title" data-split>Things I've <em>built.</em></h2>
     </header>
 
     <div class="stack">
       <article class="proj" style="--i:0">
-        <div class="proj-card">
+        <div class="proj-card" style="--pc:var(--violet)">
           <div class="proj-info">
-            <p class="proj-num"><b>01</b>UW eScience Institute</p>
+            <p class="proj-num"><i></i>01 / 05 · UW eScience</p>
             <h3 class="proj-title">LLMoxie</h3>
-            <p class="proj-desc">AI usage observability pipeline built at the UW eScience Institute. Tracks cost, token usage, and session behavior across 13,000+ research sessions using LiteLLM, Kafka, and Azure.</p>
+            <p class="proj-hook">Usage and cost tracking for a shared research LLM gateway.</p>
+            <p class="proj-desc">Our team routed GPT-4, Claude and other models through one LiteLLM gateway, and nobody could see who was using what or what it cost. I made it push-based: every request fires a callback into Kafka, consumers keep live totals in Redis and archive the full history to Azure Data Lake, and a Streamlit dashboard reads from both. It now covers more than 13,000 research sessions.</p>
             <ul class="tags"><li>Kafka</li><li>Azure</li><li>Pulumi</li><li>Streamlit</li><li>RAG</li></ul>
             <div class="proj-links">
-              <a class="link-pill solid" href="projects/llmoxie.html">Read more →</a>
+              <a class="link-pill solid" href="projects/llmoxie.html">Deep dive →</a>
               <a class="link-pill" href="https://llmaven-prod-streamlit.azurewebsites.net" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link-pill" href="https://github.com/bhagyashreewagh/llmaven-azure-demo" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="link-pill" href="https://github.com/bhagyashreewagh/llmaven-azure-demo" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
-          <a class="proj-shot" href="https://llmaven-prod-streamlit.azurewebsites.net" target="_blank" rel="noopener" aria-label="Open LLMoxie live">
+          <a class="proj-shot" href="https://llmaven-prod-streamlit.azurewebsites.net" target="_blank" rel="noopener" data-cursor="Visit ↗" aria-label="Open LLMoxie live">
             <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">llmaven-prod-streamlit.azurewebsites.net</span></div>
-              <div class="browser-view"><img src="assets/shots/llmoxie.jpg" alt="LLMoxie dashboard showing total spend, API requests, active users and tokens" width="1600" height="842" loading="lazy" /></div></div>
+              <div class="browser-view"><img src="assets/shots/llmoxie.jpg" alt="LLMoxie spend intelligence dashboard showing total spend, API requests, active users and tokens" width="1600" height="842" loading="lazy" /></div></div>
           </a>
         </div>
       </article>
 
       <article class="proj" style="--i:1">
-        <div class="proj-card">
+        <div class="proj-card" style="--pc:var(--mint)">
           <div class="proj-info">
-            <p class="proj-num"><b>02</b>AI agent</p>
+            <p class="proj-num"><i></i>02 / 05 · AI agent</p>
             <h3 class="proj-title">Kyron Medical</h3>
-            <p class="proj-desc">AI patient assistant that books appointments, sends confirmations over email and SMS, and hands off to a live voice call. Built with Claude, Vapi, React, and Node.js.</p>
+            <p class="proj-hook">An AI front desk for a medical practice.</p>
+            <p class="proj-desc">Patients chat with an assistant that takes their details, matches them to the right specialist and books a real slot. The part I find most interesting is the booking itself. Claude can't call functions here, so it appends a structured signal to its reply, and the backend catches it mid-stream to book the appointment, confirm by email and SMS, and, if the patient prefers, continue the conversation on a Vapi voice call.</p>
             <ul class="tags"><li>Claude AI</li><li>React</li><li>Vapi</li><li>Twilio</li><li>Render</li></ul>
             <div class="proj-links">
-              <a class="link-pill solid" href="projects/kyron.html">Read more →</a>
+              <a class="link-pill solid" href="projects/kyron.html">Deep dive →</a>
               <a class="link-pill" href="https://kyron-medical-qhex.onrender.com/" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link-pill" href="https://github.com/bhagyashreewagh/kyron-medical" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="link-pill" href="https://github.com/bhagyashreewagh/kyron-medical" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
-          <a class="proj-shot" href="https://kyron-medical-qhex.onrender.com/" target="_blank" rel="noopener" aria-label="Open Kyron Medical live">
+          <a class="proj-shot" href="https://kyron-medical-qhex.onrender.com/" target="_blank" rel="noopener" data-cursor="Visit ↗" aria-label="Open Kyron Medical live">
             <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">kyron-medical-qhex.onrender.com</span></div>
               <div class="browser-view"><img src="assets/shots/kyron.jpg" alt="Kyron Medical chat interface with Kyra, the AI assistant, and a list of specialists" width="1600" height="835" loading="lazy" /></div></div>
           </a>
@@ -313,59 +399,62 @@
       </article>
 
       <article class="proj" style="--i:2">
-        <div class="proj-card">
+        <div class="proj-card" style="--pc:var(--amber)">
           <div class="proj-info">
-            <p class="proj-num"><b>03</b>Multi-agent</p>
+            <p class="proj-num"><i></i>03 / 05 · Multi-agent</p>
             <h3 class="proj-title">Catch Up Club</h3>
-            <p class="proj-desc">Turns YouTube lectures into study materials using AI agents: flashcards, concept maps, summaries, and a Feynman quiz.</p>
+            <p class="proj-hook">A study room built from a single YouTube lecture.</p>
+            <p class="proj-desc">This started at a hackathon. One agent cleans and timestamps the transcript, then a knowledge-graph agent and a study agent run in parallel to produce summaries, flashcards and a quiz. I added a small Haiku classifier at the front after realizing how easily a vlog or a podcast could pass for a lecture, and how unhelpful confident study notes from the wrong video would be.</p>
             <ul class="tags"><li>Claude AI</li><li>React</li><li>Node.js</li><li>Multi-agent</li></ul>
             <div class="proj-links">
-              <a class="link-pill solid" href="projects/catchup.html">Read more →</a>
+              <a class="link-pill solid" href="projects/catchup.html">Deep dive →</a>
               <a class="link-pill" href="https://catch-up-club.onrender.com" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link-pill" href="https://github.com/bhagyashreewagh/catch-up-club" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="link-pill" href="https://github.com/bhagyashreewagh/catch-up-club" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
-          <a class="proj-shot" href="https://catch-up-club.onrender.com" target="_blank" rel="noopener" aria-label="Open Catch Up Club live">
+          <a class="proj-shot" href="https://catch-up-club.onrender.com" target="_blank" rel="noopener" data-cursor="Visit ↗" aria-label="Open Catch Up Club live">
             <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">catch-up-club.onrender.com</span></div>
-              <div class="browser-view"><img src="assets/shots/catchup.jpg" alt="Catch Up Club landing page" width="1600" height="850" loading="lazy" /></div></div>
+              <div class="browser-view"><img src="assets/shots/catchup.jpg" alt="Catch Up Club landing page: turn long lectures into your personal study room" width="1600" height="850" loading="lazy" /></div></div>
           </a>
         </div>
       </article>
 
       <article class="proj" style="--i:3">
-        <div class="proj-card">
+        <div class="proj-card" style="--pc:var(--coral)">
           <div class="proj-info">
-            <p class="proj-num"><b>04</b>Healthcare AI</p>
+            <p class="proj-num"><i></i>04 / 05 · Healthcare AI</p>
             <h3 class="proj-title">Multimodal AI Healthcare</h3>
-            <p class="proj-desc">Analyzes medical reports through six specialist AI agents in parallel (cardiology, neurology, pulmonology, and more) to generate a multidisciplinary diagnosis from a single PDF.</p>
+            <p class="proj-hook">Six specialists reading the same medical report.</p>
+            <p class="proj-desc">A single general model tends to follow whatever a report happens to emphasize. Here six domain agents, from cardiology to immunology, read the same PDF in parallel, and a final agent looks for the findings that only make sense across specialties.</p>
             <ul class="tags"><li>LangChain</li><li>OpenAI</li><li>Streamlit</li><li>PyMuPDF</li></ul>
             <div class="proj-links">
-              <a class="link-pill solid" href="projects/multimodal.html">Read more →</a>
+              <a class="link-pill solid" href="projects/multimodal.html">Deep dive →</a>
               <a class="link-pill" href="https://multimodal-ai-healthcare.onrender.com/" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link-pill" href="https://github.com/bhagyashreewagh/Multimodal-AI-Healthcare" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="link-pill" href="https://github.com/bhagyashreewagh/Multimodal-AI-Healthcare" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
-          <a class="proj-shot" href="https://multimodal-ai-healthcare.onrender.com/" target="_blank" rel="noopener" aria-label="Open Multimodal AI Healthcare live">
+          <a class="proj-shot" href="https://multimodal-ai-healthcare.onrender.com/" target="_blank" rel="noopener" data-cursor="Visit ↗" aria-label="Open Multimodal AI Healthcare live">
             <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">multimodal-ai-healthcare.onrender.com</span></div>
-              <div class="browser-view"><img src="assets/shots/multimodal.jpg" alt="Medical AI app with an uploaded report" width="1600" height="851" loading="lazy" /></div></div>
+              <div class="browser-view"><img src="assets/shots/multimodal.jpg" alt="Medical AI multispecialty agent app with an uploaded report" width="1600" height="851" loading="lazy" /></div></div>
           </a>
         </div>
       </article>
 
       <article class="proj" style="--i:4">
-        <div class="proj-card">
+        <div class="proj-card" style="--pc:var(--violet)">
           <div class="proj-info">
-            <p class="proj-num"><b>05</b>NLP</p>
+            <p class="proj-num"><i></i>05 / 05 · NLP</p>
             <h3 class="proj-title">AI News Agent</h3>
-            <p class="proj-desc">Pulls the latest headlines on any topic from Google News, summarizes each one with Claude Haiku, and scores the sentiment with VADER.</p>
+            <p class="proj-hook">Headlines on any topic, summarized and scored for tone.</p>
+            <p class="proj-desc">It pulls headlines from Google News RSS, asks Claude Haiku for a two-sentence summary of each, and scores sentiment locally with VADER. An LLM would have been slower and more expensive for the sentiment step without being meaningfully more accurate, so I kept that part rule-based.</p>
             <ul class="tags"><li>Python</li><li>Claude Haiku</li><li>VADER</li><li>Streamlit</li><li>Render</li></ul>
             <div class="proj-links">
-              <a class="link-pill solid" href="projects/news-agent.html">Read more →</a>
+              <a class="link-pill solid" href="projects/news-agent.html">Deep dive →</a>
               <a class="link-pill" href="https://multimodal-ai-agent-news.onrender.com/" target="_blank" rel="noopener">Live ↗</a>
-              <a class="link-pill" href="https://github.com/bhagyashreewagh/Multimodal-AI-Agent-News" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="link-pill" href="https://github.com/bhagyashreewagh/Multimodal-AI-Agent-News" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
-          <a class="proj-shot" href="https://multimodal-ai-agent-news.onrender.com/" target="_blank" rel="noopener" aria-label="Open AI News Agent live">
+          <a class="proj-shot" href="https://multimodal-ai-agent-news.onrender.com/" target="_blank" rel="noopener" data-cursor="Visit ↗" aria-label="Open AI News Agent live">
             <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">multimodal-ai-agent-news.onrender.com</span></div>
               <div class="browser-view"><img src="assets/shots/news.jpg" alt="AI News Agent results with summaries and sentiment tags" width="1600" height="847" loading="lazy" /></div></div>
           </a>
@@ -378,84 +467,104 @@
 <!-- ═══════════ 04 · RESEARCH ═══════════ -->
 <section class="research panel" id="research">
   <div class="panel-in">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow"><span class="idx">04</span>Research</p>
-      </header>
-      <div class="research-grid">
-        <div class="paper-copy">
-          <div data-reveal><span class="paper-badge">arXiv · 2026</span></div>
-          <h2 class="paper-title" data-split>Lost in State Space</h2>
-          <p class="paper-sub" data-reveal>Probing Frozen Mamba Representations</p>
-          <p class="paper-authors" data-reveal><b>Bhagyashree Wagh</b>, Akash Singh</p>
-          <div data-reveal>
-            <p>Can Mamba produce meaningful sentence embeddings <strong>without fine-tuning</strong>? We probe its frozen representations across semantic similarity and classification tasks and identify exactly where state-space compression breaks down.</p>
-            <p>Unlike transformers, which look back at every word they have seen, Mamba compresses everything into a single evolving state as it reads.</p>
-          </div>
-          <div style="margin-top:1.8rem" data-reveal>
-            <a class="btn btn-primary" href="https://arxiv.org/abs/2605.00253" target="_blank" rel="noopener" data-magnetic>
-              <span class="roll"><span data-text="Read on arXiv">Read on arXiv</span></span><span class="btn-ico" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <ul class="also" data-reveal>
-            <li><span>RAG</span>A project studying how well RAG systems retrieve the right answers when given a question.</li>
-            <li><span>Undergrad</span>Published work on using sensors to automate irrigation for farms.</li>
-          </ul>
+    <div class="wrap research-grid">
+      <div class="paper-copy">
+        <p class="eyebrow"><span class="idx">04</span><span class="bar"></span>research</p>
+        <div style="margin-top:1.6rem" data-reveal><span class="paper-badge">arXiv · 2026</span></div>
+        <h2 class="paper-title" data-split>Lost in <em>State Space</em></h2>
+        <p class="paper-sub" data-reveal>Probing Frozen Mamba Representations</p>
+        <p class="paper-authors" data-reveal><b>Bhagyashree Wagh</b>, Akash Singh</p>
+        <div data-reveal>
+          <p>Can a state space model like Mamba produce useful sentence representations <strong>without fine-tuning</strong>? A transformer can look back at every token it has seen. Mamba carries <strong>a single fixed-size state</strong> forward as it reads, so everything it knows about a sentence has to fit in there.</p>
+          <p>We froze Mamba-130M, trained linear probes on standard NLP benchmarks, and compared four ways of pulling features out of the model. The final-state representation collapses, and the paper shows where that compression starts to break down.</p>
         </div>
+        <div style="margin-top:1.8rem" data-reveal>
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2605.00253" target="_blank" rel="noopener" data-magnetic>
+            <span class="roll"><span data-text="Read on arXiv">Read on arXiv</span></span><span class="btn-ico" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
 
-        <div class="ssm" id="ssm" data-reveal="scale" aria-label="Animation: a sentence is read one word at a time and folded into a single fixed-size state">
-          <div class="ssm-head"><b>Mamba</b><span class="ssm-step">frozen, no fine-tuning</span></div>
-          <div class="ssm-stream" aria-hidden="true"></div>
-          <div class="ssm-core"><div class="ssm-grid" aria-hidden="true"></div></div>
-          <div class="ssm-label"><span class="eq">hₜ = Ā·hₜ₋₁ + B̄·xₜ</span><span>a single evolving state</span></div>
-        </div>
+      <div class="ssm" id="ssm" data-reveal="scale" aria-label="Animation: a sentence is read token by token and compressed into a single state grid">
+        <div class="ssm-head"><b>Mamba</b><span>frozen, no fine-tuning</span></div>
+        <div class="ssm-stream" aria-hidden="true"></div>
+        <div class="ssm-core"><div class="ssm-grid" aria-hidden="true"></div></div>
+        <div class="ssm-label"><span class="eq">hₜ = Ā·hₜ₋₁ + B̄·xₜ</span><span>a single evolving state</span></div>
+        <div class="ssm-verdict" aria-live="off"></div>
+      </div>
+    </div>
+
+    <div class="wrap more-research">
+      <p class="sub-label">more research &amp; projects</p>
+      <div class="mr-grid" data-stagger>
+        <article class="mr-card" data-reveal>
+          <p class="mr-meta">University of Washington · Jan – Apr 2025</p>
+          <h3 class="mr-title">High-Performance Computing for Sales Forecasting</h3>
+          <p class="mr-stat"><b>60×</b> faster than a single node</p>
+          <p class="mr-desc">There were about 470 forecasting models to run, Prophet, GRU and LSTM across 45 products, and running them one after another on a single node was the bottleneck. I parallelized the runs on a shared HPC cluster at UW, which cut the total runtime by a factor of 60.</p>
+          <ul class="tags"><li>Prophet</li><li>GRU</li><li>LSTM</li><li>HPC</li></ul>
+        </article>
+        <article class="mr-card" data-reveal>
+          <p class="mr-meta">UW eScience Institute · 2025 – 2026</p>
+          <h3 class="mr-title">Retrieval for Multimodal Insect Data</h3>
+          <p class="mr-stat"><b>+16%</b> Recall@10 over a vanilla baseline</p>
+          <p class="mr-desc">A retrieval-augmented generation pipeline built with OLMo, LangChain and Qdrant over a multimodal insect dataset. Most of the improvement came from tuning how documents were chunked and which embeddings were used, rather than from changing the model.</p>
+          <ul class="tags"><li>OLMo</li><li>LangChain</li><li>Qdrant</li><li>RAG</li></ul>
+        </article>
+        <article class="mr-card" data-reveal>
+          <p class="mr-meta">University of Mumbai · Undergraduate research</p>
+          <h3 class="mr-title">Sensor-Based Automated Irrigation</h3>
+          <p class="mr-stat"><b>Published</b> undergraduate research</p>
+          <p class="mr-desc">Research on using sensors to automate irrigation for farms, published during my Electronics and Telecommunication degree at the University of Mumbai.</p>
+          <ul class="tags"><li>Sensors</li><li>Automation</li><li>Agriculture</li></ul>
+        </article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 05 · HOW I WORK ═══════════ -->
+<!-- ═══════════ 05 · PRINCIPLES ═══════════ -->
 <section class="section principles" id="principles">
   <div class="wrap">
     <header class="sec-head">
-      <p class="eyebrow"><span class="idx">05</span>Principles</p>
-      <h2 class="sec-title" data-split>How I work.</h2>
+      <p class="eyebrow"><span class="idx">05</span><span class="bar"></span>principles</p>
+      <h2 class="sec-title" data-split>How I <em>work.</em></h2>
     </header>
     <div class="pr-list" data-reveal>
-      <button class="pr" aria-expanded="true">
+      <button class="pr" aria-expanded="true" style="--pc:var(--amber)">
         <span class="pr-idx">01</span>
         <span class="pr-title">Question the constraint before you work within it.</span>
-        <span class="pr-ico" aria-hidden="true"><i>+</i></span>
-        <span class="pr-body"><span><span>Half the requirements I've been handed weren't actually requirements.</span></span></span>
+        <span class="pr-ico" aria-hidden="true">+</span>
+        <span class="pr-body"><span><span><span class="pr-emoji" aria-hidden="true">🔍</span>Half the requirements I've been handed weren't actually requirements.</span></span></span>
       </button>
-      <button class="pr" aria-expanded="false">
+      <button class="pr" aria-expanded="false" style="--pc:var(--coral)">
         <span class="pr-idx">02</span>
         <span class="pr-title">Most problems are upstream of where they show up.</span>
-        <span class="pr-ico" aria-hidden="true"><i>+</i></span>
-        <span class="pr-body"><span><span>The bug in your model is usually a data problem. The data problem is usually a process problem.</span></span></span>
+        <span class="pr-ico" aria-hidden="true">+</span>
+        <span class="pr-body"><span><span><span class="pr-emoji" aria-hidden="true">🪜</span>The bug in your model is usually a data problem. The data problem is usually a process problem.</span></span></span>
       </button>
-      <button class="pr" aria-expanded="false">
+      <button class="pr" aria-expanded="false" style="--pc:var(--violet)">
         <span class="pr-idx">03</span>
         <span class="pr-title">The best system is the simplest one that works.</span>
-        <span class="pr-ico" aria-hidden="true"><i>+</i></span>
-        <span class="pr-body"><span><span>Complexity gets added in layers and removed in crises. I try to keep it out from the start.</span></span></span>
+        <span class="pr-ico" aria-hidden="true">+</span>
+        <span class="pr-body"><span><span><span class="pr-emoji" aria-hidden="true">⚙️</span>Complexity gets added in layers and removed in crises. I try to keep it out from the start.</span></span></span>
       </button>
-      <button class="pr" aria-expanded="false">
+      <button class="pr" aria-expanded="false" style="--pc:var(--mint)">
         <span class="pr-idx">04</span>
         <span class="pr-title">Understand the whole system, not just your piece.</span>
-        <span class="pr-ico" aria-hidden="true"><i>+</i></span>
-        <span class="pr-body"><span><span>Knowing only your slice is a great way to optimize the wrong thing.</span></span></span>
+        <span class="pr-ico" aria-hidden="true">+</span>
+        <span class="pr-body"><span><span><span class="pr-emoji" aria-hidden="true">🔭</span>Knowing only your slice is a great way to optimize the wrong thing.</span></span></span>
       </button>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 06 · RECOMMENDATIONS ═══════════ -->
+<!-- ═══════════ 06 · VOICES ═══════════ -->
 <section class="section voices" id="voices">
   <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="idx">06</span>Recommendations</p>
-      <h2 class="sec-title" data-split>What people say.</h2>
+    <header class="sec-head center">
+      <p class="eyebrow"><span class="idx">06</span><span class="bar"></span>recommendations</p>
+      <h2 class="sec-title" data-split>What people <em>say.</em></h2>
     </header>
     <div class="voices-grid">
       <figure class="voice" data-reveal data-inview>
@@ -464,21 +573,21 @@
         <figcaption>
           <span class="avatar" aria-hidden="true">CG</span>
           <div>
-            <p class="v-name">Carlos Garcia Jurado Suarez</p>
+            <p class="v-name"><a href="https://www.linkedin.com/in/carlosgjs/" target="_blank" rel="noopener" data-cursor="LinkedIn ↗" aria-label="Carlos Garcia Jurado Suarez on LinkedIn">Carlos Garcia Jurado <span class="nw">Suarez<svg class="li-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span></a></p>
             <p class="v-rel">Mentor at UW eScience Institute · Feb 2026</p>
-            <p class="v-title">Accelerating Scientific Discovery through Software &amp; ML/AI | UW, Ex-Meta, Ex-MSFT</p>
+            <p class="v-title">Principal Software Engineer, UW eScience Institute</p>
           </div>
         </figcaption>
       </figure>
-      <figure class="voice" data-reveal data-inview style="--d:120ms">
+      <figure class="voice" data-reveal data-inview style="--d:150ms">
         <div class="voice-mark" aria-hidden="true">“</div>
         <blockquote>Shree is highly skilled, smart, proactive, and diligent in all she undertakes. She was able to provide insights from her work as a reader/grader to help guide course content and ensure students are getting the best from the learning experience. The quality of her work was recognized by other instructors which helped her continue with course assistant work across multiple classes. <mark>There is no question that Shree will have an amazing career.</mark></blockquote>
         <figcaption>
           <span class="avatar" aria-hidden="true">DM</span>
           <div>
-            <p class="v-name">Dennis Meinhardt</p>
+            <p class="v-name"><a href="https://www.linkedin.com/in/dennismeinhardt/" target="_blank" rel="noopener" data-cursor="LinkedIn ↗" aria-label="Dennis Meinhardt on LinkedIn">Dennis <span class="nw">Meinhardt<svg class="li-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span></a></p>
             <p class="v-rel">Course Instructor at UW · Dec 2024</p>
-            <p class="v-title">Product, Technology, and Business Leader | Volunteer | Advisor</p>
+            <p class="v-title">Lecturer, UW Global Innovation Exchange · GM, Head of Global Program Management, Cloud and AI Infrastructure, Microsoft</p>
           </div>
         </figcaption>
       </figure>
@@ -486,22 +595,22 @@
   </div>
 </section>
 
-<!-- ═══════════ 07 · EDUCATION ═══════════ -->
+<!-- ═══════════ 07 · CREDENTIALS ═══════════ -->
 <section class="section creds" id="creds">
   <div class="wrap">
     <header class="sec-head">
-      <p class="eyebrow"><span class="idx">07</span>Education</p>
-      <h2 class="sec-title" data-split>Where I learned.</h2>
+      <p class="eyebrow"><span class="idx">07</span><span class="bar"></span>education</p>
+      <h2 class="sec-title" data-split>Where I <em>learned.</em></h2>
     </header>
 
     <div class="creds-block">
-      <p class="sub-label">Degrees</p>
+      <p class="sub-label">education</p>
       <div class="edu-grid" data-stagger>
         <div class="edu" data-reveal>
           <span class="edu-seal"><img src="assets/uw-seal.svg" alt="University of Washington seal" loading="lazy" /></span>
           <div>
             <p class="edu-deg">Master of Science in Information Management</p>
-            <p class="edu-spec">Specialization in Data Science</p>
+            <p class="edu-spec">Specialization in Data Science · GPA 3.80</p>
             <p class="edu-meta">University of Washington · 2024 – 2026</p>
           </div>
         </div>
@@ -509,7 +618,7 @@
           <span class="edu-seal"><img src="assets/mumbai.png" alt="University of Mumbai seal" loading="lazy" /></span>
           <div>
             <p class="edu-deg">Bachelor of Engineering in Electronics &amp; Telecommunications</p>
-            <p class="edu-spec">Data Analytics minor · GPA 3.96</p>
+            <p class="edu-spec">Specialization in Data Analytics · GPA 3.96</p>
             <p class="edu-meta">University of Mumbai · 2018 – 2022</p>
           </div>
         </div>
@@ -517,41 +626,46 @@
     </div>
 
     <div class="creds-block">
-      <p class="sub-label">Certifications</p>
+      <p class="sub-label">certifications</p>
       <div class="certs" data-stagger>
-        <a class="cert" data-reveal href="https://www.credly.com/badges/4131e4fb-d9d2-4a99-88d5-15cb47aeead2/linked_in_profile" target="_blank" rel="noopener">
-          <p class="cert-issuer">AWS</p><p class="cert-name">Solutions Architect, Associate</p>
-          <div class="cert-foot"><span>May 2024</span><span>View ↗</span></div>
+        <a class="cert" data-reveal href="https://www.credly.com/badges/4131e4fb-d9d2-4a99-88d5-15cb47aeead2/linked_in_profile" target="_blank" rel="noopener" data-cursor="Verify">
+          <span class="cert-logo"><img src="assets/logos/aws.png" alt="AWS" loading="lazy" /></span>
+          <div><p class="cert-issuer">AWS</p><p class="cert-name">Solutions Architect, Associate</p></div>
+          <div class="cert-foot"><span>May 2024</span><span>verify ↗</span></div>
         </a>
-        <a class="cert" data-reveal href="https://www.coursera.org/account/accomplishments/specialization/5ZTPIWSQ77UA" target="_blank" rel="noopener">
-          <p class="cert-issuer">Stanford · Coursera</p><p class="cert-name">Machine Learning Specialization</p>
-          <div class="cert-foot"><span>Dec 2024</span><span>View ↗</span></div>
+        <a class="cert" data-reveal href="https://www.coursera.org/account/accomplishments/specialization/5ZTPIWSQ77UA" target="_blank" rel="noopener" data-cursor="Verify">
+          <span class="cert-logo"><img src="assets/logos/stanford.png" alt="Stanford University" loading="lazy" /></span>
+          <div><p class="cert-issuer">Stanford · Coursera</p><p class="cert-name">Machine Learning Specialization</p></div>
+          <div class="cert-foot"><span>Dec 2024</span><span>verify ↗</span></div>
         </a>
-        <a class="cert" data-reveal href="https://www.credly.com/badges/0e8be9d7-4e11-4d13-94b0-cfb17cd100f0/linked_in_profile" target="_blank" rel="noopener">
-          <p class="cert-issuer">AWS</p><p class="cert-name">Cloud Practitioner</p>
-          <div class="cert-foot"><span>Aug 2022</span><span>View ↗</span></div>
+        <a class="cert" data-reveal href="https://www.credly.com/badges/0e8be9d7-4e11-4d13-94b0-cfb17cd100f0/linked_in_profile" target="_blank" rel="noopener" data-cursor="Verify">
+          <span class="cert-logo"><img src="assets/logos/aws.png" alt="AWS" loading="lazy" /></span>
+          <div><p class="cert-issuer">AWS</p><p class="cert-name">Cloud Practitioner</p></div>
+          <div class="cert-foot"><span>Aug 2022</span><span>verify ↗</span></div>
         </a>
-        <a class="cert" data-reveal href="https://www.credly.com/badges/795ba672-e13c-44c7-bb31-544c48b068db/linked_in_profile" target="_blank" rel="noopener">
-          <p class="cert-issuer">IBM</p><p class="cert-name">Data Science Graduate</p>
-          <div class="cert-foot"><span>Jun 2022</span><span>View ↗</span></div>
+        <a class="cert" data-reveal href="https://www.credly.com/badges/795ba672-e13c-44c7-bb31-544c48b068db/linked_in_profile" target="_blank" rel="noopener" data-cursor="Verify">
+          <span class="cert-logo"><img src="assets/logos/ibm.png" alt="IBM" loading="lazy" /></span>
+          <div><p class="cert-issuer">IBM</p><p class="cert-name">Data Science Graduate</p></div>
+          <div class="cert-foot"><span>Jun 2022</span><span>verify ↗</span></div>
         </a>
-        <a class="cert" data-reveal href="https://verify.skilljar.com/c/9nwjvtydr32g" target="_blank" rel="noopener">
-          <p class="cert-issuer">Tableau</p><p class="cert-name">Desktop 1: Fundamentals</p>
-          <div class="cert-foot"><span>Oct 2020</span><span>View ↗</span></div>
+        <a class="cert" data-reveal href="https://verify.skilljar.com/c/9nwjvtydr32g" target="_blank" rel="noopener" data-cursor="Verify">
+          <span class="cert-logo"><img src="assets/logos/tableau.png" alt="Tableau" loading="lazy" /></span>
+          <div><p class="cert-issuer">Tableau</p><p class="cert-name">Desktop 1: Fundamentals</p></div>
+          <div class="cert-foot"><span>Oct 2020</span><span>verify ↗</span></div>
         </a>
       </div>
     </div>
 
     <div class="creds-block">
-      <p class="sub-label">Community &amp; leadership</p>
-      <ul class="roles" data-reveal>
-        <li><b>Richard Tapia Scholar</b><span>One of eight students from the UW iSchool, Tapia 2025 in Dallas</span></li>
-        <li><b>Senator</b><span>Graduate and Professional Student Senate (GPSS), UW</span></li>
-        <li><b>Board Member</b><span>Student Leadership Council, UW iSchool</span></li>
-        <li><b>President</b><span>Mental health advocacy club</span></li>
-        <li><b>Graduate Teaching Assistant</b><span>Global Innovation Exchange (GIX), UW</span></li>
-        <li><b>Editorial lead</b><span>Coding and community service clubs, University of Mumbai</span></li>
-      </ul>
+      <p class="sub-label">community &amp; leadership</p>
+      <div class="stickers" data-stagger>
+        <span class="sticker" data-reveal style="--sc:#ffb547;--r:-3deg">🏆 Richard Tapia Scholar, 1 of 8 from the iSchool</span>
+        <span class="sticker" data-reveal style="--sc:#c9b8ff;--r:2deg">🏛️ GPSS Senator, UW</span>
+        <span class="sticker" data-reveal style="--sc:#8ef0dc;--r:-1.5deg">🎓 iSchool Student Leadership Council</span>
+        <span class="sticker" data-reveal style="--sc:#ffab94;--r:2.5deg">💛 President, mental health advocacy club</span>
+        <span class="sticker" data-reveal style="--sc:#f4ede2;--r:-2deg">🧑‍🏫 Graduate TA, UW GIX</span>
+        <span class="sticker" data-reveal style="--sc:#ffd38a;--r:1.5deg">✍️ Editorial lead, coding &amp; community clubs</span>
+      </div>
     </div>
   </div>
 </section>
@@ -560,7 +674,7 @@
 <section class="quote" aria-label="A line I always come back to">
   <div class="wrap">
     <p class="quote-text" data-scrub>We don't grow when things are easy; we grow when we're <span class="hl">challenged.</span></p>
-    <p class="quote-cap" data-reveal>A line I always come back to</p>
+    <p class="quote-cap" data-reveal>a line I always come back to</p>
   </div>
 </section>
 
@@ -568,21 +682,19 @@
 <section class="contact" id="contact">
   <canvas class="contact-canvas" id="signal2" aria-hidden="true"></canvas>
   <div class="wrap contact-in">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="idx">08</span>Contact</p>
-      <h2 class="contact-title" data-split>Let's get in <span class="nw">touch<span class="stop">.</span></span></h2>
-    </header>
-    <p class="contact-sub" data-reveal>Currently at C3 AI in Redwood City. Always happy to talk about data, AI, and interesting problems.</p>
+    <p class="eyebrow"><span class="idx">08</span><span class="bar"></span>contact</p>
+    <h2 class="contact-title" data-split>Let's get in <em data-atom>touch.</em></h2>
+    <p class="contact-sub" data-reveal>I'm always glad to talk about data systems, ML in production, or a problem you're working through. Email is the quickest way to reach me.</p>
     <div data-reveal>
-      <button class="email-big" data-copy="bwagh3@gmail.com" aria-label="Copy email address bwagh3@gmail.com">
+      <button class="email-big" data-copy="bwagh3@gmail.com" data-cursor="Copy" aria-label="Copy email address bwagh3@gmail.com">
         bwagh3@gmail.com
-        <span class="copy-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>
+        <span class="copy-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>
       </button>
     </div>
     <div class="contact-row" data-reveal>
       <a class="link-pill" href="https://www.linkedin.com/in/bwaghuw" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="link-pill" href="https://github.com/bhagyashreewagh" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="link-pill" href="mailto:bwagh3@gmail.com">Email ↗</a>
+      <a class="link-pill" href="mailto:bwagh3@gmail.com">Email me ✉</a>
     </div>
   </div>
   <footer class="footer">

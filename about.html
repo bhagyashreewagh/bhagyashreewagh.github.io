@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About: Bhagyashree Wagh</title>
-  <meta name="description" content="Bhagyashree Wagh's background: electronics engineering in Mumbai, data engineering at ZS, grad school and research at UW, and her role at C3 AI." />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="Bhagyashree Wagh, software and data engineer: ZS Associates, Applied Materials, the UW eScience Institute, and now C3 AI." />
+  <meta name="theme-color" content="#0e0a13" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);d.classList.add('js');})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/core.css" />
   <link rel="stylesheet" href="css/page.css" />
 </head>
-<body class="page" id="top">
+<body class="page" id="top" style="--accent:var(--amber)">
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-  <a href="index.html" class="nav-logo" aria-label="Bhagyashree Wagh, home"><span class="dot" aria-hidden="true"></span>Bhagyashree Wagh</a>
+  <a href="index.html" class="nav-logo" aria-label="Shree, home">shree<span class="dot"></span></a>
   <nav class="nav-links" aria-label="Primary">
     <span class="nav-pill" aria-hidden="true"></span>
     <a href="index.html#about" data-nav class="is-active" aria-current="page">About</a>
@@ -29,8 +29,8 @@
   </nav>
   <div class="nav-actions">
     <button class="kbd-btn" data-palette-open aria-label="Open command menu"><span class="kbd-mod">⌘</span>K</button>
-    <button class="theme-btn" data-theme-toggle aria-label="Switch between light and dark mode">
-      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+    <button class="theme-btn" data-theme-toggle aria-label="Toggle light and dark mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
         <defs><mask id="tmask"><rect x="-12" y="-12" width="48" height="48" fill="#fff"/><circle class="t-cut" cx="17" cy="7" r="7" fill="#000"/></mask></defs>
         <circle class="t-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#tmask)"/>
         <g class="t-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -44,13 +44,11 @@
 </header>
 
 <div class="menu" id="menu">
-  <nav class="menu-links" aria-label="Menu">
-    <a class="menu-link" href="index.html" style="--i:0">Home<span>→</span></a>
-    <a class="menu-link" href="index.html#pipeline" style="--i:1">Experience<span>→</span></a>
-    <a class="menu-link" href="index.html#work" style="--i:2">Projects<span>→</span></a>
-    <a class="menu-link" href="index.html#research" style="--i:3">Research<span>→</span></a>
-    <a class="menu-link" href="about.html" style="--i:4">About me<span>→</span></a>
-  </nav>
+  <a class="menu-link" href="index.html" style="--i:0"><span>00</span>Home</a>
+  <a class="menu-link" href="index.html#pipeline" style="--i:1"><span>02</span>Experience</a>
+  <a class="menu-link" href="index.html#work" style="--i:2"><span>03</span>Projects</a>
+  <a class="menu-link" href="index.html#research" style="--i:3"><span>04</span>Research</a>
+  <a class="menu-link" href="about.html" style="--i:4"><span>¶</span>Long story</a>
   <div class="menu-foot">
     <a href="mailto:bwagh3@gmail.com">bwagh3@gmail.com</a>
     <a href="https://www.linkedin.com/in/bwaghuw" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -62,21 +60,26 @@
   <header class="article-head">
     <div class="wrap about-intro">
       <div>
-        <a class="back" href="index.html"><span>←</span> Home</a>
-        <p class="eyebrow"><span class="idx">01</span>About</p>
-        <h1 class="article-title" data-split>About me<span class="stop">.</span></h1>
-        <ul class="tags intro-tags" data-reveal><li>UW iSchool</li><li>Richard Tapia Scholar</li><li>ML geek</li></ul>
-        <p class="article-lede" data-reveal>Hi, I'm Bhagyashree. I graduated from the <strong>University of Washington (UW)</strong> in June 2026 with a Master's in Information Management, focused on Data Science. I just started at <strong>C3 AI</strong> as a Forward Deployed Engineer in Redwood City. I'd love to connect if you're building something interesting.</p>
+        <a class="back" href="index.html"><span>←</span> back home</a>
+        <p class="eyebrow"><span class="idx">01</span><span class="bar"></span>about</p>
+        <h1 class="article-title" data-split>About <em>me.</em></h1>
+        <div class="stickers" data-stagger>
+          <span class="sticker" data-reveal style="--sc:#ffab94;--r:-2deg">🎓 UW iSchool</span>
+          <span class="sticker" data-reveal style="--sc:#8ef0dc;--r:1.5deg">🏆 Richard Tapia Scholar</span>
+          <span class="sticker" data-reveal style="--sc:#c9b8ff;--r:-1deg">🤖 ML Geek</span>
+        </div>
+        <p class="article-lede" data-reveal>I'm Bhagyashree (Shree), a software and data engineer. I work as a Forward Deployed Engineer at <strong>C3 AI</strong> in Redwood City, and I finished a Master's in Information Management at the <strong>University of Washington</strong> in June 2026. This is the longer version of how I got here.</p>
       </div>
-      <figure class="about-figure" data-reveal>
-        <img src="assets/shots/tapia.jpg" alt="Bhagyashree Wagh at the Tapia Conference 2025 in Dallas" width="800" height="1067" fetchpriority="high" />
-        <figcaption>Tapia Conference, Dallas, 2025</figcaption>
+      <figure class="polaroid" data-reveal="scale">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/shots/tapia.jpg" alt="Bhagyashree Wagh at Tapia Conference 2025" width="800" height="1067" fetchpriority="high" />
+        <figcaption>Tapia '25, Dallas</figcaption>
       </figure>
     </div>
   </header>
 
   <div class="wrap article-body">
-    <aside class="toc-wrap" aria-label="On this page"><p class="toc-label">On this page</p><ol class="toc"></ol></aside>
+    <aside class="toc-wrap" aria-label="On this page"><p class="toc-label">on this page</p><ol class="toc"></ol></aside>
     <div class="prose">
 
 
@@ -88,7 +91,7 @@
 
       <span class="section-label">ZS Associates</span>
 
-      <p>After graduating, I spent over two years as a <strong>Data Engineer at ZS Associates</strong>, working on large-scale healthcare and oncology analytics for pharma clients including AstraZeneca. My work involved building and owning ETL pipelines on AWS to ingest multi-terabyte healthcare datasets, automating manual workflows using Airflow with schema-drift monitoring and SLA-based failure alerts, and optimizing Redshift schemas for more than ten high-volume fact tables, which brought average query latency down from 15 seconds to 6 seconds. I also built XGBoost-based demand forecasting models that improved forecast accuracy by 12% over baseline statistical methods, and delivered Tableau dashboards for pharma stakeholders covering brand performance, market opportunity, drug persistence, and compliance metrics. Watching data directly shape the decisions behind oncology drug launches made me want to go deeper, and that is what pushed me toward graduate school.</p>
+      <p>After graduating, I spent over two years as a <strong>Business Technology Solutions Associate at ZS Associates</strong> in Pune, working on large-scale healthcare and oncology analytics for pharma clients including AstraZeneca. My work involved building and owning ETL pipelines on AWS to ingest multi-terabyte healthcare datasets, automating manual workflows using Airflow with schema-drift monitoring and SLA-based failure alerts, and optimizing Redshift schemas for more than ten high-volume fact tables, which brought average query latency down from 15 seconds to 6 seconds. I also built XGBoost-based demand forecasting models that improved forecast accuracy by 12% over baseline statistical methods, and delivered Tableau dashboards for pharma stakeholders covering brand performance, market opportunity, drug persistence, and compliance metrics. Watching data directly shape the decisions behind oncology drug launches made me want to go deeper, and that is what pushed me toward graduate school.</p>
 
       <span class="section-label">Graduate school at UW</span>
 
@@ -104,7 +107,7 @@
 
       <span class="section-label">C3 AI</span>
 
-      <p>In September 2026, I joined <strong>C3 AI</strong> as a <strong>Forward Deployed Engineer</strong>, working on-site in Redwood City. The role is pretty much what it sounds like: you go into a customer's environment, figure out what they actually need, and build it. I wanted something where I'd have to think fast and ship fast, and this is that.</p>
+      <p>In September 2026, I joined <strong>C3 AI</strong> as a <strong>Forward Deployed Engineer</strong>, working on-site in Redwood City. The role is pretty much what it sounds like: you go into a customer's environment, figure out what they actually need, and build it. I wanted something where I'd have to think fast and ship fast, and this is that. Right now I'm building a predictive asset maintenance solution on the C3 AI platform, working with sensor data, asset hierarchies and time-series pipelines across PostgreSQL, Cassandra and Microsoft Fabric.</p>
 
       <span class="section-label">Research and publications</span>
 
@@ -122,12 +125,11 @@
 
   <section class="page-cta">
     <div class="wrap">
-      <p class="eyebrow"><span class="idx">08</span>Contact</p>
-      <h2 data-split>Let's get in <span class="nw">touch<span class="stop">.</span></span></h2>
-      <p data-reveal>Currently at C3 AI in Redwood City. Always happy to talk about data, AI, and interesting problems.</p>
+      <p class="eyebrow"><span class="idx">08</span><span class="bar"></span>contact</p>
+      <h2 data-split>Let's get in <em>touch.</em></h2>
       <div class="row" data-reveal>
-        <button class="btn btn-primary" data-copy="bwagh3@gmail.com" data-magnetic><span class="roll"><span data-text="bwagh3@gmail.com">bwagh3@gmail.com</span></span><span class="btn-ico" aria-hidden="true">⧉</span></button>
-        <a class="btn btn-ghost" href="index.html#work" data-magnetic><span class="roll"><span data-text="See my projects">See my projects</span></span><span class="btn-ico" aria-hidden="true">→</span></a>
+        <button class="btn btn-primary" data-copy="bwagh3@gmail.com" data-magnetic data-cursor="Copy"><span class="roll"><span data-text="bwagh3@gmail.com">bwagh3@gmail.com</span></span><span class="btn-ico" aria-hidden="true">⧉</span></button>
+        <a class="btn btn-ghost" href="index.html#work" data-magnetic><span class="roll"><span data-text="See my work">See my work</span></span><span class="btn-ico" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
