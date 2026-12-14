@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════
    CORE: shared behaviour for every page
-   smooth scroll · theme · nav · cursor · magnetic · reveals
+   smooth scroll · theme · nav · magnetic · reveals
    command palette · copy + confetti · clock · reading toc
 ════════════════════════════════════════════════════════════ */
 (() => {
@@ -48,7 +48,7 @@
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  /* ── Injected UI: progress, cursor, toast, palette ──── */
+  /* ── Injected UI: progress, toast, palette ──────────── */
   const progress = document.createElement('div');
   progress.className = 'progress'; progress.setAttribute('aria-hidden', 'true');
   document.body.prepend(progress);
@@ -66,12 +66,20 @@
 
   /* ── Theme ──────────────────────────────────────────── */
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  function applyTheme(t) {
+  function applyTheme(t, remember = true) {
     root.setAttribute('data-theme', t);
-    try { localStorage.setItem('theme', t); } catch (e) {}
-    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f6efe4' : '#0e0a13');
+    if (remember) { try { localStorage.setItem('theme', t); } catch (e) {} }
+    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f4f4f4' : '#0a0a0a');
     dispatchEvent(new CustomEvent('themechange', { detail: t }));
   }
+  if (metaTheme) metaTheme.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#f4f4f4' : '#0a0a0a');
+  // Follow the system setting until the visitor picks a theme themselves
+  const sysLight = matchMedia('(prefers-color-scheme: light)');
+  sysLight.addEventListener('change', (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (err) {}
+    if (!saved) applyTheme(e.matches ? 'light' : 'dark', false);
+  });
   SITE.toggleTheme = (ev) => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     if (!document.startViewTransition || reduce) { applyTheme(next); return; }
@@ -176,39 +184,6 @@
     setTimeout(() => SITE.scrollTo(target), root.classList.contains('menu-open') ? 350 : 0);
   });
 
-  /* ── Custom cursor ──────────────────────────────────── */
-  if (fine && !reduce) {
-    root.classList.add('has-cursor');
-    const c = document.createElement('div');
-    c.className = 'cursor is-out'; c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = '<div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div>';
-    document.body.appendChild(c);
-    const dot = c.querySelector('.cursor-dot'), ring = c.querySelector('.cursor-ring'), label = c.querySelector('.cursor-label');
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
-      c.classList.remove('is-out');
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => c.classList.add('is-out'));
-    document.documentElement.addEventListener('mouseleave', () => c.classList.add('is-out'));
-    addEventListener('pointerdown', () => c.classList.add('is-down'));
-    addEventListener('pointerup', () => c.classList.remove('is-down'));
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target.closest('[data-cursor], a, button, .pr, input, label');
-      const text = t && t.dataset ? t.dataset.cursor : '';
-      label.textContent = text || '';
-      c.classList.toggle('has-label', !!text);
-      c.classList.toggle('is-hover', !!t && !text);
-    });
-    SITE.onFrame((t, dt) => {
-      const k = 1 - Math.pow(0.0008, dt);
-      rx += (mx - rx) * k; ry += (my - ry) * k;
-      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-    });
-  }
-
   /* ── Magnetic elements ──────────────────────────────── */
   if (fine && !reduce) {
     document.querySelectorAll('[data-magnetic]').forEach((el) => {
@@ -302,13 +277,13 @@
   /* ── Copy + confetti ────────────────────────────────── */
   function confetti(x, y) {
     if (reduce) return;
-    const colors = ['#ffb547', '#ff7657', '#a98bff', '#5eead4', '#f4ede2'];
-    for (let i = 0; i < 26; i++) {
+    const cs = getComputedStyle(root);
+    const colors = ['--accent', '--accent', '--text', '--muted'].map((v) => cs.getPropertyValue(v).trim());
+    for (let i = 0; i < 22; i++) {
       const p = document.createElement('span');
       p.className = 'confetti';
       p.style.background = colors[i % colors.length];
       p.style.left = x + 'px'; p.style.top = y + 'px';
-      if (i % 3 === 0) p.style.borderRadius = '50%';
       document.body.appendChild(p);
       const a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 160;
       const dx = Math.cos(a) * v, dy = Math.sin(a) * v - 80;
@@ -321,7 +296,7 @@
   SITE.copy = async (text, ev) => {
     try {
       await navigator.clipboard.writeText(text);
-      SITE.toast('Email copied. Talk soon ✨');
+      SITE.toast('Email copied');
       const x = ev && ev.clientX ? ev.clientX : innerWidth / 2;
       const y = ev && ev.clientY ? ev.clientY : innerHeight / 2;
       confetti(x, y);
@@ -353,24 +328,25 @@
   const nav2 = (path) => () => (location.href = ROOT + path);
   const ext = (url) => () => window.open(url, '_blank', 'noopener');
   const cmds = [
-    { g: 'Jump to', i: '01', l: 'About: readme.md', run: () => go('#about') },
-    { g: 'Jump to', i: '02', l: 'Experience: the pipeline', run: () => go('#pipeline') },
-    { g: 'Jump to', i: '03', l: "Work: things I've shipped", run: () => go('#work') },
-    { g: 'Jump to', i: '04', l: 'Research: Lost in State Space', run: () => go('#research') },
-    { g: 'Jump to', i: '05', l: 'How I work', run: () => go('#principles') },
-    { g: 'Jump to', i: '08', l: 'Contact', run: () => go('#contact') },
-    { g: 'Deep dives', i: '→', l: 'LLMoxie', k: 'observability kafka azure', run: nav2('projects/llmoxie.html') },
-    { g: 'Deep dives', i: '→', l: 'Kyron Medical', k: 'voice agent claude vapi', run: nav2('projects/kyron.html') },
-    { g: 'Deep dives', i: '→', l: 'Catch Up Club', k: 'lectures study agents', run: nav2('projects/catchup.html') },
-    { g: 'Deep dives', i: '→', l: 'Multimodal AI Healthcare', k: 'medical agents', run: nav2('projects/multimodal.html') },
-    { g: 'Deep dives', i: '→', l: 'AI News Agent', k: 'sentiment nlp', run: nav2('projects/news-agent.html') },
-    { g: 'Deep dives', i: '¶', l: 'The long version (about page)', k: 'story bio', run: nav2('about.html') },
+    { g: 'Sections', i: '01', l: 'About', run: () => go('#about') },
+    { g: 'Sections', i: '02', l: 'Experience', k: 'work jobs', run: () => go('#pipeline') },
+    { g: 'Sections', i: '03', l: 'Projects', run: () => go('#work') },
+    { g: 'Sections', i: '04', l: 'Research', k: 'paper mamba', run: () => go('#research') },
+    { g: 'Sections', i: '05', l: 'How I work', k: 'principles', run: () => go('#principles') },
+    { g: 'Sections', i: '07', l: 'Education', k: 'certifications', run: () => go('#creds') },
+    { g: 'Sections', i: '08', l: 'Contact', run: () => go('#contact') },
+    { g: 'Projects', i: '→', l: 'LLMoxie', k: 'observability kafka azure', run: nav2('projects/llmoxie.html') },
+    { g: 'Projects', i: '→', l: 'Kyron Medical', k: 'voice agent claude vapi', run: nav2('projects/kyron.html') },
+    { g: 'Projects', i: '→', l: 'Catch Up Club', k: 'lectures study agents', run: nav2('projects/catchup.html') },
+    { g: 'Projects', i: '→', l: 'Multimodal AI Healthcare', k: 'medical agents', run: nav2('projects/multimodal.html') },
+    { g: 'Projects', i: '→', l: 'AI News Agent', k: 'sentiment nlp', run: nav2('projects/news-agent.html') },
+    { g: 'Pages', i: '→', l: 'About me (full story)', k: 'story bio', run: nav2('about.html') },
     { g: 'Actions', i: '⧉', l: 'Copy email address', k: 'mail contact', h: EMAIL, run: () => SITE.copy(EMAIL) },
-    { g: 'Actions', i: '◐', l: 'Toggle light / dark', k: 'theme mode', run: () => SITE.toggleTheme() },
+    { g: 'Actions', i: '◐', l: 'Switch light / dark', k: 'theme mode', run: () => SITE.toggleTheme() },
     { g: 'Actions', i: '↑', l: 'Back to top', run: () => (onHome ? SITE.scrollTo(0) : scrollTo({ top: 0 })) },
-    { g: 'Elsewhere', i: 'in', l: 'LinkedIn', h: '↗', run: ext('https://www.linkedin.com/in/bwaghuw') },
-    { g: 'Elsewhere', i: 'gh', l: 'GitHub', h: '↗', run: ext('https://github.com/bhagyashreewagh') },
-    { g: 'Elsewhere', i: 'ar', l: 'Paper on arXiv', h: '↗', run: ext('https://arxiv.org/abs/2605.00253') },
+    { g: 'Links', i: 'in', l: 'LinkedIn', h: '↗', run: ext('https://www.linkedin.com/in/bwaghuw') },
+    { g: 'Links', i: 'gh', l: 'GitHub', h: '↗', run: ext('https://github.com/bhagyashreewagh') },
+    { g: 'Links', i: 'ar', l: 'Paper on arXiv', h: '↗', run: ext('https://arxiv.org/abs/2605.00253') },
   ];
   const pal = document.createElement('div');
   pal.className = 'palette';
@@ -379,11 +355,11 @@
     <div class="palette-box">
       <div class="palette-top">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input class="palette-input" type="text" placeholder="Where to? Try “kyron” or “email”" aria-label="Search commands" autocomplete="off" spellcheck="false" />
+        <input class="palette-input" type="text" placeholder="Search sections, projects, links…" aria-label="Search commands" autocomplete="off" spellcheck="false" />
         <kbd>esc</kbd>
       </div>
       <div class="palette-list" role="listbox" data-lenis-prevent></div>
-      <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span style="margin-left:auto">shree.cmd</span></div>
+      <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span></div>
     </div>`;
   pal.setAttribute('inert', '');
   document.body.appendChild(pal);
@@ -396,7 +372,7 @@
     const q = input.value.trim().toLowerCase();
     filtered = cmds.filter((c) => !q || (c.l + ' ' + (c.k || '') + ' ' + c.g).toLowerCase().includes(q) || fuzzy(q, c.l.toLowerCase()));
     sel = clamp(sel, 0, Math.max(0, filtered.length - 1));
-    if (!filtered.length) { list.innerHTML = '<div class="palette-empty">Nothing found. Maybe just say hi? → ' + EMAIL + '</div>'; return; }
+    if (!filtered.length) { list.innerHTML = '<div class="palette-empty">No results</div>'; return; }
     let html = '', g = '';
     filtered.forEach((c, i) => {
       if (c.g !== g) { g = c.g; html += `<div class="palette-group">${g}</div>`; }
@@ -474,7 +450,6 @@
     });
   }
 
-  /* ── Hello, fellow engineer ─────────────────────────── */
-  console.log('%c hi there 👋 ', 'font:600 14px/2.2 ui-sans-serif,system-ui;background:linear-gradient(90deg,#ffb547,#ff7657,#a98bff);color:#140d1a;border-radius:8px;padding:2px 12px');
-  console.log('%cLooking at the source? It\'s plain HTML, CSS and JavaScript, no framework.\nSay hi → ' + EMAIL, 'font:12px/1.7 ui-monospace,monospace;color:#958ba1');
+  /* ── Console note ───────────────────────────────────── */
+  console.log('Hi! Thanks for looking. ' + EMAIL);
 })();

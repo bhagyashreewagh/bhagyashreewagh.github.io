@@ -4,33 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI News Agent | Bhagyashree Wagh</title>
-  <meta name="description" content="AI News Agent: Type a topic, get summarized headlines with a sentiment score on each. A deep dive by Bhagyashree Wagh." />
-  <meta name="theme-color" content="#0e0a13" />
+  <meta name="description" content="AI News Agent: Pulls the latest headlines on any topic from Google News, summarizes each one with Claude Haiku, and scores the sentiment with VADER." />
+  <meta name="theme-color" content="#0a0a0a" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-  <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t==='light'?'light':'dark');d.classList.add('js');})();</script>
+  <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);d.classList.add('js');})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/core.css" />
   <link rel="stylesheet" href="../css/page.css" />
 </head>
-<body class="page" id="top" style="--accent:var(--violet)">
+<body class="page" id="top">
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-  <a href="../index.html" class="nav-logo" aria-label="Shree, home">shree<span class="dot"></span></a>
+  <a href="../index.html" class="nav-logo" aria-label="Bhagyashree Wagh, home"><span class="dot" aria-hidden="true"></span>Bhagyashree Wagh</a>
   <nav class="nav-links" aria-label="Primary">
     <span class="nav-pill" aria-hidden="true"></span>
     <a href="../index.html#about" data-nav>About</a>
     <a href="../index.html#pipeline" data-nav>Experience</a>
-    <a href="../index.html#work" data-nav class="is-active" aria-current="page">Work</a>
+    <a href="../index.html#work" data-nav class="is-active" aria-current="page">Projects</a>
     <a href="../index.html#research" data-nav>Research</a>
     <a href="../index.html#contact" data-nav>Contact</a>
   </nav>
   <div class="nav-actions">
     <button class="kbd-btn" data-palette-open aria-label="Open command menu"><span class="kbd-mod">⌘</span>K</button>
-    <button class="theme-btn" data-theme-toggle aria-label="Toggle light and dark mode">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+    <button class="theme-btn" data-theme-toggle aria-label="Switch between light and dark mode">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
         <defs><mask id="tmask"><rect x="-12" y="-12" width="48" height="48" fill="#fff"/><circle class="t-cut" cx="17" cy="7" r="7" fill="#000"/></mask></defs>
         <circle class="t-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#tmask)"/>
         <g class="t-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -44,11 +44,13 @@
 </header>
 
 <div class="menu" id="menu">
-  <a class="menu-link" href="../index.html" style="--i:0"><span>00</span>Home</a>
-  <a class="menu-link" href="../index.html#pipeline" style="--i:1"><span>02</span>Experience</a>
-  <a class="menu-link" href="../index.html#work" style="--i:2"><span>03</span>Work</a>
-  <a class="menu-link" href="../index.html#research" style="--i:3"><span>04</span>Research</a>
-  <a class="menu-link" href="../about.html" style="--i:4"><span>¶</span>Long story</a>
+  <nav class="menu-links" aria-label="Menu">
+    <a class="menu-link" href="../index.html" style="--i:0">Home<span>→</span></a>
+    <a class="menu-link" href="../index.html#pipeline" style="--i:1">Experience<span>→</span></a>
+    <a class="menu-link" href="../index.html#work" style="--i:2">Projects<span>→</span></a>
+    <a class="menu-link" href="../index.html#research" style="--i:3">Research<span>→</span></a>
+    <a class="menu-link" href="../about.html" style="--i:4">About me<span>→</span></a>
+  </nav>
   <div class="menu-foot">
     <a href="mailto:bwagh3@gmail.com">bwagh3@gmail.com</a>
     <a href="https://www.linkedin.com/in/bwaghuw" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -59,26 +61,26 @@
 <main class="article" id="main">
   <header class="article-head">
     <div class="wrap">
-      <a class="back" href="../index.html#work"><span>←</span> all projects</a>
-      <p class="eyebrow"><span class="idx">05 / 05</span><span class="bar"></span>deep dive</p>
+      <a class="back" href="../index.html#work"><span>←</span> All projects</a>
+      <p class="eyebrow"><span class="idx">05 / 05</span>Projects</p>
       <h1 class="article-title" data-split>AI News Agent</h1>
-      <p class="article-hook" data-reveal>Type a topic, get summarized headlines with a sentiment score on each.</p>
+      <p class="article-lede" data-reveal>Pulls the latest headlines on any topic from Google News, summarizes each one with Claude Haiku, and scores the sentiment with VADER.</p>
       <div class="article-meta" data-reveal style="--d:120ms">
         <ul class="tags"><li>Python</li><li>Claude AI</li><li>VADER</li><li>NLTK</li><li>Streamlit</li></ul>
-        <div class="article-links"><a class="link-pill solid" href="https://multimodal-ai-agent-news.onrender.com/" target="_blank" rel="noopener">Live ↗</a><a class="link-pill" href="https://github.com/bhagyashreewagh/Multimodal-AI-Agent-News" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="article-links"><a class="link-pill solid" href="https://multimodal-ai-agent-news.onrender.com/" target="_blank" rel="noopener">Live ↗</a><a class="link-pill" href="https://github.com/bhagyashreewagh/Multimodal-AI-Agent-News" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </div>
   </header>
 
   <figure class="wrap article-shot" data-reveal="scale">
-    <a class="browser" href="https://multimodal-ai-agent-news.onrender.com/" target="_blank" rel="noopener" data-cursor="Visit ↗" aria-label="Open AI News Agent live">
+    <a class="browser" href="https://multimodal-ai-agent-news.onrender.com/" target="_blank" rel="noopener" aria-label="Open AI News Agent live">
       <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">multimodal-ai-agent-news.onrender.com</span></div>
       <div class="browser-view"><img src="../assets/shots/news.jpg" alt="Screenshot of AI News Agent" width="1600" height="847" fetchpriority="high" /></div>
     </a>
   </figure>
 
   <div class="wrap article-body">
-    <aside class="toc-wrap" aria-label="On this page"><p class="toc-label">on this page</p><ol class="toc"></ol></aside>
+    <aside class="toc-wrap" aria-label="On this page"><p class="toc-label">On this page</p><ol class="toc"></ol></aside>
     <div class="prose">
 
 
@@ -123,7 +125,7 @@
 
   <a class="next" href="llmoxie.html">
     <div class="wrap">
-      <p class="next-label">next project · 01 / 05</p>
+      <p class="next-label">Next project</p>
       <p class="next-title">LLMoxie <span aria-hidden="true">→</span></p>
     </div>
   </a>
@@ -133,8 +135,8 @@
   <div class="wrap footer-inner">
     <span>© 2026 Bhagyashree Wagh</span>
     <span class="live"><span class="live-dot"></span>Redwood City · <span data-clock>--:--</span></span>
-    <button data-palette-open>press <kbd class="kbd-mod">⌘</kbd> <kbd>K</kbd> to jump anywhere</button>
-    <a href="#top">back to top ↑</a>
+    <button data-palette-open><kbd class="kbd-mod">⌘</kbd> <kbd>K</kbd> to search</button>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
